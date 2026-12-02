@@ -18,6 +18,10 @@
         scale: { name: 'التوسع', fits: 'أكثر من 76 مستخدمًا', scope: 'يُقدَّر بعد استكشاف مدفوع بـ 25,000 ج.م، يُخصم كاملًا من سعر الباقة' }
       },
       extras: { mfg: 'التصنيع وقوائم المواد والجودة', acc: 'المحاسبة والفاتورة الإلكترونية', inv: 'المخزون والمشتريات', hr: 'الموارد البشرية والرواتب', web: 'الموقع والتجارة الإلكترونية', crm: 'المبيعات وCRM', pos: 'نقاط البيع', prj: 'المشاريع وخدمة العملاء' },
+      exact: {
+        same: 'عددك مطابق لسقف الشريحة، فسعر أودو المعلن وسعر الشريحة واحد.',
+        line: 'عددك: {u} مستخدمًا. بسعر أودو المعلن لنفس العدد = <b>{a} {cur}</b> في السنة. الشريحة التي تندرج تحتها (حتى {cap}) = <b>{b} {cur}</b>. الفرق <b>{d} {cur}</b> مقابل إدارة الاشتراك والدعم بالعربية بدل التعامل مع أودو مباشرة.'
+      },
       planA: {
         title: 'سعر الشركة', sub: 'سعر واحد لكل الشركة: ترخيص أودو بسعره المعلن، بلا أي زيادة',
         lightRow: 'مستخدمون خفيفون',
@@ -54,6 +58,10 @@
         scale: { name: 'Scale', fits: 'More than 76 users', scope: 'Scoped after a paid EGP 25,000 discovery, credited in full against the package' }
       },
       extras: { mfg: 'Manufacturing, BOMs and quality', acc: 'Accounting and e-invoicing', inv: 'Inventory and purchase', hr: 'HR and payroll', web: 'Website and eCommerce', crm: 'Sales and CRM', pos: 'Point of sale', prj: 'Projects and helpdesk' },
+      exact: {
+        same: "Your count sits exactly on the band ceiling, so Odoo's published price and the band price are the same.",
+        line: "Your count: {u} users. At Odoo's published price that is <b>{a} {cur}</b> a year. The band you fall in (up to {cap}) is <b>{b} {cur}</b>. The difference of <b>{d} {cur}</b> covers managing the subscription and Arabic support instead of dealing with Odoo directly."
+      },
       planA: {
         title: 'Company price', sub: "One price for the whole company: Odoo's licence at its published price, no markup",
         lightRow: 'Light users',
@@ -216,6 +224,21 @@
           '<td>' + money(lightRate()) + '</td>' +
           '<td>' + S.noMarkup + '</td></tr>';
       });
+    }
+
+    /* exact-count line under the band table */
+    var ex = $('#exactLine');
+    if (ex) {
+      var exact = odooAnnual(u), bp = priceA(band.cap);
+      if (band.from || u === band.cap) {
+        ex.innerHTML = S.exact.same;
+      } else {
+        ex.innerHTML = S.exact.line
+          .replace('{u}', u).replace('{a}', money(exact))
+          .replace('{cap}', band.cap).replace('{b}', money(bp))
+          .replace('{d}', money(bp - exact))
+          .replace(/{cur}/g, S.cur);
+      }
     }
 
     /* B table */
