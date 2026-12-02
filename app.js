@@ -8,7 +8,7 @@
 
   var S = {
     ar: {
-      cur: 'ج.م', year: 'في السنة', yearShort: 'سنة', oneTime: 'مرة واحدة', month: 'شهريًا',
+      cur: 'ج.م', noMarkup: 'بدون زيادة', year: 'في السنة', yearShort: 'سنة', oneTime: 'مرة واحدة', month: 'شهريًا',
       vat: 'مع ضريبة 14%', from: 'من ', users: 'مستخدم',
       bands: { b5: 'حتى 5 مستخدمين يوميًا', b10: 'حتى 10 مستخدمين', b20: 'حتى 20 مستخدمًا', b30: 'حتى 30 مستخدمًا', b50: 'حتى 50 مستخدمًا', b75: 'حتى 75 مستخدمًا', b150: 'حتى 150 مستخدمًا', b300: 'من 151 إلى 300' },
       pkgs: {
@@ -19,8 +19,9 @@
       },
       extras: { mfg: 'التصنيع وقوائم المواد والجودة', acc: 'المحاسبة والفاتورة الإلكترونية', inv: 'المخزون والمشتريات', hr: 'الموارد البشرية والرواتب', web: 'الموقع والتجارة الإلكترونية', crm: 'المبيعات وCRM', pos: 'نقاط البيع', prj: 'المشاريع وخدمة العملاء' },
       planA: {
-        title: 'سعر الشركة', sub: 'سعر واحد لكل الشركة: الترخيص + 15% مقابل إدارة الاشتراك والدعم بالعربية',
-        odooLine: 'سعر أودو المعلن لنفس العدد', diffMore: 'أعلى من ترخيص أودو لنفس العدد بـ ',
+        title: 'سعر الشركة', sub: 'سعر واحد لكل الشركة: ترخيص أودو بسعره المعلن، بلا أي زيادة',
+        lightRow: 'مستخدمون خفيفون',
+        licRow: 'ترخيص أودو (السعر المعلن)', diffMore: 'نفس السعر المعلن على odoo.com لنفس العدد، بلا زيادة',
         subRow: 'الاشتراك السنوي', pkgRow: 'التنفيذ: باقة', compRow: 'الشركات المشمولة',
         first: 'السنة الأولى كاملة', withVat: 'مع ضريبة القيمة المضافة 14%',
         usersIncluded: 'المستخدمون المشمولون', perUser: 'للمستخدم شهريًا'
@@ -28,13 +29,14 @@
       planB: {
         title: 'تفصيل التكلفة', sub: 'ترخيص أودو بسعرها + تنفيذ بسعر ثابت + دعم بالساعة',
         licRow: 'ترخيص أودو Standard', licBasis: '7.25$ × 12 شهرًا × 54.08',
+        lightRow: 'مستخدمون خفيفون (2.90$)', lightBasis: '2.90$ × 12 شهرًا × 54.08',
         pkgRow: 'تنفيذ ديجيتال إيكونوميكس: باقة', pkgBasis: 'الساعات × 1,622 ج.م',
         first: 'السنة الأولى كاملة', withVat: 'مع ضريبة القيمة المضافة 14%',
         nextYear: 'السنة الثانية (بلا تنفيذ): الترخيص بالسعر المعتاد + الدعم',
         supportRow: 'دعم إضافي (اختياري)'
       },
       tables: {
-        aHead: ['المستخدمون يوميًا', 'الشركات', 'سعر الشركة في السنة', 'مع الضريبة', 'للمستخدم شهريًا', 'سعر أودو لنفس العدد', 'الفرق'],
+        aHead: ['المستخدمون يوميًا', 'الشركات', 'سعر الشركة في السنة', 'مع الضريبة', 'للمستخدم شهريًا', 'المستخدم الخفيف في السنة', 'الزيادة على سعر أودو'],
         bHead: ['المستخدمون', 'ترخيص أودو Standard في السنة', 'ترخيص Custom في السنة', 'التنفيذ المقترح', 'السنة الأولى كاملة', 'مع الضريبة'],
         pkgHead: ['الباقة', 'السعر', 'الساعات', 'تناسب', 'التشغيل', 'أهم ما فيها'],
         extraHead: ['مجموعة التطبيقات', 'الساعات', 'السعر'],
@@ -42,7 +44,7 @@
       }
     },
     en: {
-      cur: 'EGP', year: 'a year', yearShort: 'year', oneTime: 'one-time', month: 'a month',
+      cur: 'EGP', noMarkup: 'none', year: 'a year', yearShort: 'year', oneTime: 'one-time', month: 'a month',
       vat: 'with 14% VAT', from: 'from ', users: 'users',
       bands: { b5: 'Up to 5 daily users', b10: 'Up to 10 daily users', b20: 'Up to 20 daily users', b30: 'Up to 30 daily users', b50: 'Up to 50 daily users', b75: 'Up to 75 daily users', b150: 'Up to 150 daily users', b300: '151 to 300 users' },
       pkgs: {
@@ -53,8 +55,9 @@
       },
       extras: { mfg: 'Manufacturing, BOMs and quality', acc: 'Accounting and e-invoicing', inv: 'Inventory and purchase', hr: 'HR and payroll', web: 'Website and eCommerce', crm: 'Sales and CRM', pos: 'Point of sale', prj: 'Projects and helpdesk' },
       planA: {
-        title: 'Company price', sub: 'One price for the whole company: the licence plus 15% for managing it and Arabic support',
-        odooLine: "Odoo's list price for the same users", diffMore: 'Above the Odoo licence for the same users by ',
+        title: 'Company price', sub: "One price for the whole company: Odoo's licence at its published price, no markup",
+        lightRow: 'Light users',
+        licRow: 'Odoo licence (published price)', diffMore: 'The same price as on odoo.com for the same users, no markup',
         subRow: 'Yearly subscription', pkgRow: 'Go-live:', compRow: 'Companies included',
         first: 'First year, all in', withVat: 'With 14% VAT',
         usersIncluded: 'Users included', perUser: 'per user a month'
@@ -62,13 +65,14 @@
       planB: {
         title: 'Cost breakdown', sub: "Odoo's own licence + a fixed-price go-live + support by the hour",
         licRow: 'Odoo Standard licence', licBasis: '$7.25 x 12 months x 54.08',
+        lightRow: 'Light users ($2.90)', lightBasis: '$2.90 x 12 months x 54.08',
         pkgRow: 'Digital Economics go-live:', pkgBasis: 'hours x EGP 1,622',
         first: 'First year, all in', withVat: 'With 14% VAT',
         nextYear: 'Year two (no go-live): licence at list price + support',
         supportRow: 'Extra support (optional)'
       },
       tables: {
-        aHead: ['Daily users', 'Companies', 'Company price a year', 'With VAT', 'Per user a month', "Odoo's price", 'Difference'],
+        aHead: ['Daily users', 'Companies', 'Company price a year', 'With VAT', 'Per user a month', 'Light user a year', 'Markup over Odoo'],
         bHead: ['Users', 'Odoo Standard a year', 'Odoo Custom a year', 'Suggested go-live', 'First year, all in', 'With VAT'],
         pkgHead: ['Package', 'Price', 'Hours', 'Fits', 'Go-live', 'Scope highlights'],
         extraHead: ['App family', 'Hours', 'Price'],
@@ -84,7 +88,10 @@
     var rate = P.odoo[plan || 'standard'][which || 'after'];
     return rate * 12 * cap * M.fx;
   }
-  function priceA(cap) { return round5(odooAnnual(cap, 'standard', 'after') * (1 + M.rule)); }
+  /* سعر الشركة = سعر ترخيص أودو المعلن لنفس العدد، بلا أي زيادة */
+  function priceA(cap) { return odooAnnual(cap, 'standard', 'after'); }
+  function lightRate() { return P.odoo.light * 12 * M.fx; }
+  function lightTotal() { return (state.light || 0) * lightRate(); }
   function bandFor(users) {
     for (var i = 0; i < P.bands.length; i++) if (users <= P.bands[i].cap) return P.bands[i];
     return P.bands[P.bands.length - 1];
@@ -97,11 +104,12 @@
   }
   function pkgPrice(p) { return p.hours ? round5(p.hours * P.hourly) : null; }
 
-  var state = { users: 10, apps: ['accounting', 'inventory'], layout: 'a' };
+  var state = { users: 10, light: 0, apps: ['accounting', 'inventory'], layout: 'a' };
 
   (function () {
     var q = new URLSearchParams(location.search);
     if (q.get('u')) state.users = Math.max(1, Math.min(300, parseInt(q.get('u'), 10) || 10));
+    if (q.get('l')) state.light = Math.max(0, Math.min(500, parseInt(q.get('l'), 10) || 0));
     if (q.get('apps')) state.apps = q.get('apps').split(',').filter(Boolean);
     if (q.get('layout')) state.layout = q.get('layout') === 'b' ? 'b' : 'a';
   })();
@@ -126,6 +134,14 @@
   }
   if (range) range.addEventListener('input', function () { setUsers(range.value); });
   if (num) num.addEventListener('change', function () { setUsers(num.value); });
+
+  var lightIn = $('#lightInput');
+  function setLight(v) {
+    state.light = Math.max(0, Math.min(500, parseInt(v, 10) || 0));
+    if (lightIn) lightIn.value = state.light;
+    render();
+  }
+  if (lightIn) { lightIn.value = state.light; lightIn.addEventListener('change', function () { setLight(lightIn.value); }); }
 
   /* layout tabs */
   $$('[data-layout-tab]').forEach(function (b) {
@@ -155,26 +171,29 @@
     var title = $('#planTitle'), sub = $('#planSub'), rows = $('#planRows'), total = $('#planTotal'), foot = $('#planFoot');
     if (state.layout === 'a') {
       var pa = priceA(band.cap);
-      var odoo = odooAnnual(band.cap);
+      var lt = lightTotal();
+      var aSum = pa + lt;
       title.textContent = S.bands[band.id];
       sub.textContent = S.planA.sub;
       rows.innerHTML =
-        row(S.planA.odooLine, money(odoo) + ' ' + S.cur, true) +
-        row(S.planA.subRow, (band.from ? S.from : '') + money(pa) + ' ' + S.cur + ' ' + S.year) +
+        row(S.planA.licRow, (band.from ? S.from : '') + money(pa) + ' ' + S.cur + ' ' + S.year, true) +
+        (state.light > 0 ? row(S.planA.lightRow + ' (' + state.light + ' × ' + money(lightRate()) + ')', money(lt) + ' ' + S.cur) : '') +
         row(S.planA.pkgRow + ' ' + S.pkgs[pkg.id].name, (pp ? money(pp) : '—') + ' ' + S.cur) +
         row(S.planA.compRow, band.companies);
       total.innerHTML =
-        '<div><span>' + S.planA.first + '</span><span class="big">' + money(pa + (pp || 0)) + ' ' + S.cur + '</span></div>' +
-        '<div><span>' + S.planA.withVat + '</span><span>' + money((pa + (pp || 0)) * (1 + M.vatRate)) + ' ' + S.cur + '</span></div>';
-      $('#planPrice').textContent = (band.from ? S.from : '') + money(pa);
-      $('#planDiff').textContent = S.planA.diffMore + money(pa - odoo) + ' ' + S.cur;
+        '<div><span>' + S.planA.first + '</span><span class="big">' + money(aSum + (pp || 0)) + ' ' + S.cur + '</span></div>' +
+        '<div><span>' + S.planA.withVat + '</span><span>' + money((aSum + (pp || 0)) * (1 + M.vatRate)) + ' ' + S.cur + '</span></div>';
+      $('#planPrice').textContent = (band.from ? S.from : '') + money(aSum);
+      $('#planDiff').textContent = S.planA.diffMore;
     } else {
-      var lic = P.odoo.standard.first * 12 * u * M.fx;
-      var licAfter = P.odoo.standard.after * 12 * u * M.fx;
+      var lt = lightTotal();
+      var lic = P.odoo.standard.first * 12 * u * M.fx + lt;
+      var licAfter = P.odoo.standard.after * 12 * u * M.fx + lt;
       title.textContent = u + ' ' + S.users;
       sub.textContent = S.planB.sub;
       rows.innerHTML =
-        row(S.planB.licRow, money(lic) + ' ' + S.cur, S.planB.licBasis) +
+        row(S.planB.licRow, money(P.odoo.standard.first * 12 * u * M.fx) + ' ' + S.cur, S.planB.licBasis) +
+        (state.light > 0 ? row(S.planB.lightRow + ' (' + state.light + ' × ' + money(lightRate()) + ')', money(lt) + ' ' + S.cur, S.planB.lightBasis) : '') +
         row(S.planB.pkgRow + ' ' + S.pkgs[pkg.id].name, (pp ? money(pp) : '—') + ' ' + S.cur, S.planB.pkgBasis) +
         row(S.planB.nextYear, money(licAfter) + ' ' + S.cur);
       total.innerHTML =
@@ -189,13 +208,13 @@
     if (at) {
       at.innerHTML = '';
       P.bands.forEach(function (b) {
-        var p = priceA(b.cap), o = odooAnnual(b.cap);
+        var p = priceA(b.cap);
         at.innerHTML += '<tr><td><b>' + S.bands[b.id] + '</b></td><td>' + b.companies + '</td>' +
           '<td><b>' + (b.from ? S.from : '') + money(p) + '</b></td>' +
           '<td>' + money(p * (1 + M.vatRate)) + '</td>' +
           '<td><span class="pp">' + money(p / b.cap / 12) + '</span></td>' +
-          '<td>' + money(o) + '</td>' +
-          '<td>' + money(p - o) + '</td></tr>';
+          '<td>' + money(lightRate()) + '</td>' +
+          '<td>' + S.noMarkup + '</td></tr>';
       });
     }
 
@@ -253,5 +272,8 @@
     return '<div class="row"><span' + (muted ? ' class="muted"' : '') + '>' + label + '</span><b>' + value + '</b></div>';
   }
 
+  var fxEl = $('#fx'); if (fxEl) fxEl.textContent = M.fx.toFixed(2);
+  var lrEl = $('#lightRate'); if (lrEl) lrEl.textContent = money(lightRate());
+  $$('.lr').forEach(function (x) { x.textContent = money(lightRate()); });
   setUsers(state.users);
 })();
