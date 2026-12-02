@@ -19,20 +19,20 @@
       },
       extras: { mfg: 'التصنيع وقوائم المواد والجودة', acc: 'المحاسبة والفاتورة الإلكترونية', inv: 'المخزون والمشتريات', hr: 'الموارد البشرية والرواتب', web: 'الموقع والتجارة الإلكترونية', crm: 'المبيعات وCRM', pos: 'نقاط البيع', prj: 'المشاريع وخدمة العملاء' },
       exact: {
-        same: 'عددك مطابق لسقف الشريحة، فسعر أودو المعلن وسعر الشريحة واحد.',
-        line: 'عددك: {u} مستخدمًا. بسعر أودو المعلن لنفس العدد = <b>{a} {cur}</b> في السنة. الشريحة التي تندرج تحتها (حتى {cap}) = <b>{b} {cur}</b>. الفرق <b>{d} {cur}</b> مقابل إدارة الاشتراك والدعم بالعربية بدل التعامل مع أودو مباشرة.'
+        same: 'عددك مطابق لسقف الشريحة، فسعر أودو المعلن للسنة الأولى وسعر الشريحة واحد.',
+        line: 'عددك: {u} مستخدمًا. بسعر أودو المعلن للسنة الأولى لنفس العدد = <b>{a} {cur}</b> في السنة الأولى. الشريحة التي تندرج تحتها (حتى {cap}) = <b>{b} {cur}</b>. الفرق <b>{d} {cur}</b> مقابل إدارة الاشتراك والدعم بالعربية بدل التعامل مع أودو مباشرة.'
       },
       planA: {
-        title: 'سعر الشركة', sub: 'سعر واحد لكل الشركة: ترخيص أودو بسعره المعلن، بلا أي زيادة',
+        title: 'سعر الشركة', sub: 'سعر واحد لكل الشركة: ترخيص أودو بسعره المعلن للسنة الأولى، بلا أي زيادة',
         lightRow: 'مستخدمون خفيفون',
-        licRow: 'ترخيص أودو (السعر المعلن)', diffMore: 'نفس السعر المعلن على odoo.com لنفس العدد، بلا زيادة',
+        licRow: 'ترخيص أودو (السنة الأولى، السعر المعلن)', renewRow: 'التجديد من السنة الثانية (ترخيص + خفيف، بلا تنفيذ)', diffMore: 'نفس السعر المعلن على odoo.com لنفس العدد، بلا زيادة',
         subRow: 'الاشتراك السنوي', pkgRow: 'التنفيذ: باقة', compRow: 'الشركات المشمولة',
         first: 'السنة الأولى كاملة', withVat: 'مع ضريبة القيمة المضافة 14%',
         usersIncluded: 'المستخدمون المشمولون', perUser: 'للمستخدم شهريًا'
       },
       planB: {
         title: 'تفصيل التكلفة', sub: 'ترخيص أودو بسعرها + تنفيذ بسعر ثابت + دعم بالساعة',
-        licRow: 'ترخيص أودو Standard', licBasis: '7.25$ × 12 شهرًا × 54.08',
+        licRow: 'ترخيص أودو Standard (السنة الأولى)', licBasis: '7.25$ × 12 شهرًا × 54.08',
         lightRow: 'مستخدمون خفيفون (2.90$)', lightBasis: '2.90$ × 12 شهرًا × 54.08',
         pkgRow: 'تنفيذ ديجيتال إيكونوميكس: باقة', pkgBasis: 'الساعات × 1,622 ج.م',
         first: 'السنة الأولى كاملة', withVat: 'مع ضريبة القيمة المضافة 14%',
@@ -59,20 +59,20 @@
       },
       extras: { mfg: 'Manufacturing, BOMs and quality', acc: 'Accounting and e-invoicing', inv: 'Inventory and purchase', hr: 'HR and payroll', web: 'Website and eCommerce', crm: 'Sales and CRM', pos: 'Point of sale', prj: 'Projects and helpdesk' },
       exact: {
-        same: "Your count sits exactly on the band ceiling, so Odoo's published price and the band price are the same.",
-        line: "Your count: {u} users. At Odoo's published price that is <b>{a} {cur}</b> a year. The band you fall in (up to {cap}) is <b>{b} {cur}</b>. The difference of <b>{d} {cur}</b> covers managing the subscription and Arabic support instead of dealing with Odoo directly."
+        same: "Your count sits exactly on the band ceiling, so Odoo's published first-year price and the band price are the same.",
+        line: "Your count: {u} users. At Odoo's published first-year price that is <b>{a} {cur}</b> a year. The band you fall in (up to {cap}) is <b>{b} {cur}</b>. The difference of <b>{d} {cur}</b> covers managing the subscription and Arabic support instead of dealing with Odoo directly."
       },
       planA: {
-        title: 'Company price', sub: "One price for the whole company: Odoo's licence at its published price, no markup",
+        title: 'Company price', sub: "One price for the whole company: Odoo's licence at its published first-year price, no markup",
         lightRow: 'Light users',
-        licRow: 'Odoo licence (published price)', diffMore: 'The same price as on odoo.com for the same users, no markup',
+        licRow: 'Odoo licence (year one, published price)', renewRow: 'Renewal from year two (licence + light users, no go-live)', diffMore: 'The same price as on odoo.com for the same users, no markup',
         subRow: 'Yearly subscription', pkgRow: 'Go-live:', compRow: 'Companies included',
         first: 'First year, all in', withVat: 'With 14% VAT',
         usersIncluded: 'Users included', perUser: 'per user a month'
       },
       planB: {
         title: 'Cost breakdown', sub: "Odoo's own licence + a fixed-price go-live + support by the hour",
-        licRow: 'Odoo Standard licence', licBasis: '$7.25 x 12 months x 54.08',
+        licRow: 'Odoo Standard licence (year one)', licBasis: '$7.25 x 12 months x 54.08',
         lightRow: 'Light users ($2.90)', lightBasis: '$2.90 x 12 months x 54.08',
         pkgRow: 'Digital Economics go-live:', pkgBasis: 'hours x EGP 1,622',
         first: 'First year, all in', withVat: 'With 14% VAT',
@@ -97,7 +97,7 @@
     return rate * 12 * cap * M.fx;
   }
   /* سعر الشركة = سعر ترخيص أودو المعلن لنفس العدد، بلا أي زيادة */
-  function priceA(cap) { return odooAnnual(cap, 'standard', 'after'); }
+  function priceA(cap) { return odooAnnual(cap, 'standard', 'first'); }
   function lightRate() { return P.odoo.light * 12 * M.fx; }
   function lightTotal() { return (state.light || 0) * lightRate(); }
   function bandFor(users) {
@@ -187,7 +187,8 @@
         row(S.planA.licRow, (band.from ? S.from : '') + money(pa) + ' ' + S.cur + ' ' + S.year, true) +
         (state.light > 0 ? row(S.planA.lightRow + ' (' + state.light + ' × ' + money(lightRate()) + ')', money(lt) + ' ' + S.cur) : '') +
         row(S.planA.pkgRow + ' ' + S.pkgs[pkg.id].name, (pp ? money(pp) : '—') + ' ' + S.cur) +
-        row(S.planA.compRow, band.companies);
+        row(S.planA.compRow, band.companies) +
+        row(S.planA.renewRow, money(odooAnnual(band.cap, 'standard', 'after') + lt) + ' ' + S.cur, true);
       total.innerHTML =
         '<div><span>' + S.planA.first + '</span><span class="big">' + money(aSum + (pp || 0)) + ' ' + S.cur + '</span></div>' +
         '<div><span>' + S.planA.withVat + '</span><span>' + money((aSum + (pp || 0)) * (1 + M.vatRate)) + ' ' + S.cur + '</span></div>';
@@ -229,7 +230,7 @@
     /* exact-count line under the band table */
     var ex = $('#exactLine');
     if (ex) {
-      var exact = odooAnnual(u), bp = priceA(band.cap);
+      var exact = odooAnnual(u, 'standard', 'first'), bp = priceA(band.cap);
       if (band.from || u === band.cap) {
         ex.innerHTML = S.exact.same;
       } else {
