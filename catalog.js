@@ -57,7 +57,8 @@
     c.addEventListener('click', function () { pick(c.getAttribute('data-sector')); });
   });
   /* the page ships with a sector already chosen: adopt it so the calculator sees it */
-  var pre = chips.filter(function (c) { return c.classList.contains('on'); })[0];
+  var pre = chips.filter(function (c) { return c.classList.contains('on'); })[0] ||
+            chips.filter(function (c) { return c.getAttribute('data-sector') === 'realestate'; })[0];
   if (pre) pick(pre.getAttribute('data-sector'));
   apps.forEach(function (el) {
     var i = el.querySelector('input');
