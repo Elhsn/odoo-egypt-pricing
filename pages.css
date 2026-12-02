@@ -64,52 +64,9 @@ table.cmp td:nth-child(2){background:#fbfdff}
 .versus .vs{font-size:12px;font-weight:800;letter-spacing:.08em;color:#7b8698;text-transform:uppercase}
 .attrib{font-size:12px;color:#8a94a6;margin:10px 0 0;line-height:1.7}
 
-/* ---------- enriched content ---------- */
-.prose{max-width:840px}
-.prose p{margin:0 0 14px;color:#3d4a63;font-size:16px;line-height:1.95}
-.prose p:last-child{margin-bottom:0}
-.sect-sub{margin:-6px 0 16px;color:#6b7791;font-size:14.5px;max-width:780px;line-height:1.8}
-.flowlist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.flowlist li{display:flex;gap:14px;background:#fff;border:1px solid #e6ebf5;border-radius:14px;padding:16px 18px}
-.flowlist .n{flex:0 0 30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#0060EA,#2f7bff);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-.flowlist li:nth-child(even) .n{background:linear-gradient(135deg,#2aa96a,#4DCD80)}
-.flowlist h4{margin:0 0 5px;font-size:15px}
-.flowlist .who{display:inline-block;font-size:12px;font-weight:700;color:#1f8a55;background:#eafaf1;border:1px solid #c9efd9;border-radius:999px;padding:2px 9px;margin:0 0 7px}
-.flowlist p{margin:0;color:#4a5773;font-size:14px;line-height:1.8}
-.scenario{background:linear-gradient(180deg,#f7faff,#fff);border:1px solid #e2e9f7;border-radius:16px;padding:22px 24px}
-.scenario h3{margin:0 0 10px;font-size:17px;color:#123C8B}
-.scenario p{margin:0 0 12px;color:#3d4a63;font-size:15px;line-height:1.9}
-.nums{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.num{background:#fff;border:1px solid #dfe5f2;border-radius:12px;padding:10px 14px;min-width:160px}
-.num b{display:block;font-size:19px;color:#0060EA;line-height:1.35}
-.num span{font-size:12.5px;color:#6b7791}
-.eg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.eg li{display:flex;gap:10px;background:#f6f9ff;border:1px solid #e4ecfb;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.8;color:#33415c}
-.eg li:before{content:"\25C6";color:#0060EA;font-size:11px;line-height:2}
-.scope{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.scope>div{border-radius:14px;padding:18px 20px;border:1px solid #e6ebf5;background:#fff}
-.scope .in{background:#f4fcf8;border-color:#cdeeda}
-.scope .out{background:#fff9f3;border-color:#f6e2cb}
-.scope h4{margin:0 0 10px;font-size:14.5px}
-.scope .in h4{color:#1f8a55}
-.scope .out h4{color:#a8631c}
-.scope ul{margin:0;padding-inline-start:18px;color:#3d4a63;font-size:14px;line-height:1.85}
-.phases{list-style:none;margin:0;padding:0;counter-reset:ph}
-.phases li{position:relative;padding:0 0 18px 44px;border-inline-start:2px solid #e2e9f7;margin-inline-start:15px}
-.phases li:last-child{border-inline-start-color:transparent;padding-bottom:0}
-.phases li:before{counter-increment:ph;content:counter(ph);position:absolute;inset-inline-start:-16px;top:0;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #0060EA;color:#0060EA;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-.phases .d{display:inline-block;font-size:12px;font-weight:700;color:#0060EA;background:#eef4ff;border-radius:999px;padding:2px 9px;margin:0 0 6px}
-.phases h4{margin:0 0 4px;font-size:15px}
-.phases p{margin:0;color:#4a5773;font-size:14px;line-height:1.8}
-.faq details{background:#fff;border:1px solid #e6ebf5;border-radius:12px;padding:14px 18px;margin-bottom:10px}
-.faq summary{cursor:pointer;font-weight:600;font-size:15px;color:#1b2740;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:before{content:"+";color:#0060EA;font-weight:800;margin-inline-end:9px}
-.faq details[open] summary:before{content:"\2013"}
-.faq p{margin:10px 0 0;color:#4a5773;font-size:14px;line-height:1.85}
-.choose{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.choose>div{border-radius:14px;padding:18px 20px;border:1px solid #e6ebf5;background:#fff}
-.choose .pick{background:#f5f9ff;border-color:#d5e2f9}
-.choose h4{margin:0 0 10px;font-size:14.5px;color:#123C8B}
-.choose ul{margin:0;padding-inline-start:18px;color:#3d4a63;font-size:14px;line-height:1.85}
-@media(max-width:800px){.eg,.scope,.choose{grid-template-columns:1fr}}
+/* rtl + duplication fixes */
+.faq summary:before{content:none}
+.faq details{padding:0}
+.faq p{padding:0 22px 20px}
+.phases li{padding:0;padding-inline-start:44px;padding-bottom:18px}
+.phases li:last-child{padding-bottom:0}
