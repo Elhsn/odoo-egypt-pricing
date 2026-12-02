@@ -10,6 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23123C8B'/><text x='16' y='22' font-size='15' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>DE</text></svg>">
+  <style>
+  .plan-choose{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:700px){.plan-choose{grid-template-columns:1fr}}
+  .plan-opt{text-align:start;background:#fff;border:1.5px solid #dfe5f2;border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;display:block}
+  .plan-opt b{display:block;font-size:15px;color:#123C8B;margin-bottom:6px}
+  .plan-opt span{font-size:13px;line-height:1.7;color:#4a5773;font-weight:400}
+  .plan-opt.active{border-color:#0060EA;background:#f5f9ff;box-shadow:0 4px 14px rgba(0,96,234,.10)}
+  </style>
 </head>
 <body style="font-family:Inter,'IBM Plex Sans Arabic',system-ui,sans-serif">
 
@@ -74,6 +82,13 @@
               <span class="users-out"><input id="lightInput" type="number" min="0" max="500" value="0"> users</span>
             </div>
             <p class="hint">People who only approve, view or use self-service. On Odoo's Egypt list they are <b>US$2.90 a user a month</b>, about <span id="lightRate"></span> EGP a user a year, priced separately from the company price.</p>
+            <div class="users-head" style="margin-top:18px"><b>Odoo plan</b><span class="users-out"><span id="planNameOut">not chosen</span></span></div>
+            <div class="plan-choose">
+              <button class="plan-opt" data-plan-tab="standard"><b>Standard</b><span>Every Odoo app for a single company, with no code changes and no external system calling the API. US$7.25 a user a month in year one (EGP 392), renewing at US$8.95 (EGP 484).</span></button>
+              <button class="plan-opt" data-plan-tab="custom"><b>Custom</b><span>The same apps plus more than one company in one database, Odoo Studio, an external API and custom developments. US$13.40 a user a month in year one (EGP 725), renewing at US$16.40 (EGP 887).</span></button>
+            </div>
+            <p class="hint">No plan chosen yet, and the price stays hidden until you pick one. The difference is customisation, multi-company and API access, not apps: both plans include every Odoo app.</p>
+
             <details style="margin-top:8px">
               <summary>Who counts as a light user?</summary>
               <div class="body">
@@ -114,7 +129,7 @@
         <div class="table-wrap">
           <table id="bandsTable">
             <thead><tr>
-              <th>Daily users</th><th>Companies</th><th>Company price, year one</th><th>With VAT</th><th>Per user a month, year one</th><th>Light user a year</th><th>Markup over Odoo</th>
+              <th>Daily users</th><th>Companies</th><th>Standard, year one</th><th>Custom, year one</th><th>Per user a month (Standard)</th><th>Light user a year</th><th>Markup over Odoo</th>
             </tr></thead>
             <tbody></tbody>
           </table>
@@ -130,12 +145,39 @@
         </div>
         <div class="table-wrap">
           <table id="licenceTable">
-            <thead><tr><th>Users</th><th>Odoo Standard, year one</th><th>Odoo Custom, year one</th><th>Suggested go-live</th><th>First year, all in</th><th>With VAT</th></tr></thead>
+            <thead><tr><th>Users</th><th>Standard licence, year one</th><th>Custom licence, year one</th><th>Suggested go-live</th><th>First year, all in</th><th>With VAT</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
         <p class="tbl-note">Licence at the first-year price: US$7.25 a user a month on yearly billing (a 12-month discount on the users in your first order), then US$8.95; Custom US$13.40 then US$16.40; light user US$2.90. Odoo invoices Egypt in US dollars.</p>
       </div>
+    </div>
+  </section>
+
+    <section id="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Standard or Custom?</h2>
+        <p>Both plans include every Odoo app at one price per user within the plan. The difference is customisation, multi-company and API access, and the price.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspect</th><th>Standard</th><th>Custom</th></tr></thead>
+          <tbody>
+            <tr><td>Apps</td><td>Every Odoo app</td><td>Every Odoo app</td></tr>
+            <tr><td>Price a user a month, year one</td><td><b>US$7.25 = EGP 392</b></td><td><b>US$13.40 = EGP 725</b></td></tr>
+            <tr><td>Renewal from year two</td><td>US$8.95 = EGP 484</td><td>US$16.40 = EGP 887</td></tr>
+            <tr><td>Hosting</td><td>Odoo Online</td><td>Odoo Online, Odoo.sh, or your own server</td></tr>
+            <tr><td>Odoo Studio</td><td>Not available</td><td>Available</td></tr>
+            <tr><td>More than one company in one database</td><td>Not available</td><td>Available</td></tr>
+            <tr><td>External API (JSON-RPC / XML-RPC)</td><td>Not available</td><td>Available</td></tr>
+            <tr><td>Custom developments and agentic AI</td><td>Not available</td><td>Available</td></tr>
+            <tr><td>Support, hosting, backups and upgrades</td><td>Included: email support 24/5, daily backups, upgrades</td><td>Included on the same terms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">Source: odoo.com/pricing as it appears from Egypt (read 2 December 2026). Adding Odoo Studio or a second company moves the account to Custom automatically. Pound figures are converted at EGP 54.08 to the dollar.</p>
+      <p id="planDiffLine" style="margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#f2f7ff;border:1px solid #dbe7fb;font-size:14px;line-height:1.85;color:#22304d"></p>
     </div>
   </section>
 
@@ -251,3 +293,4 @@
 </script>
 </body>
 </html>
+

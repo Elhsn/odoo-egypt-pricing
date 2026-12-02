@@ -10,6 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23123C8B'/><text x='16' y='22' font-size='15' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>DE</text></svg>">
+  <style>
+  .plan-choose{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:700px){.plan-choose{grid-template-columns:1fr}}
+  .plan-opt{text-align:start;background:#fff;border:1.5px solid #dfe5f2;border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;display:block}
+  .plan-opt b{display:block;font-size:15px;color:#123C8B;margin-bottom:6px}
+  .plan-opt span{font-size:13px;line-height:1.7;color:#4a5773;font-weight:400}
+  .plan-opt.active{border-color:#0060EA;background:#f5f9ff;box-shadow:0 4px 14px rgba(0,96,234,.10)}
+  </style>
 </head>
 <body>
 
@@ -74,6 +82,13 @@
               <span class="users-out"><input id="lightInput" type="number" min="0" max="500" value="0"> مستخدم</span>
             </div>
             <p class="hint">من يوافق أو يطّلع فقط أو يستخدم الخدمة الذاتية. سعره على قائمة أودو لمصر <b>2.90 دولار للمستخدم شهريًا</b>، أي <span id="lightRate"></span> ج.م للمستخدم في السنة، ويُحسب منفصلًا عن سعر الشركة.</p>
+            <div class="users-head" style="margin-top:18px"><b>خطة أودو</b><span class="users-out"><span id="planNameOut">لم تُحدد</span></span></div>
+            <div class="plan-choose">
+              <button class="plan-opt" data-plan-tab="standard"><b>Standard</b><span>كل تطبيقات أودو لشركة واحدة، بلا تعديلات برمجية وبلا ربط نظام خارجي. 7.25 دولار للمستخدم شهريًا في السنة الأولى (392 ج.م)، وتتجدد بـ8.95 دولار (484 ج.م).</span></button>
+              <button class="plan-opt" data-plan-tab="custom"><b>Custom</b><span>نفس التطبيقات، زائد أكثر من شركة في قاعدة واحدة، وOdoo Studio، وواجهة API خارجية، والتعديلات البرمجية. 13.40 دولار للمستخدم شهريًا في السنة الأولى (725 ج.م)، وتتجدد بـ16.40 دولار (887 ج.م).</span></button>
+            </div>
+            <p class="hint">لم تختَر خطة بعد، والسعر لا يظهر قبل الاختيار. الفرق بين الخطتين في التخصيص وتعدد الشركات وواجهة API، لا في التطبيقات: كلتاهما تشمل كل تطبيقات أودو.</p>
+
             <details style="margin-top:8px">
               <summary>من يُحسب مستخدمًا خفيفًا؟</summary>
               <div class="body">
@@ -114,7 +129,7 @@
         <div class="table-wrap">
           <table id="bandsTable">
             <thead><tr>
-              <th>المستخدمون يوميًا</th><th>الشركات</th><th>سعر الشركة، السنة الأولى</th><th>مع الضريبة</th><th>للمستخدم شهريًا (السنة الأولى)</th><th>المستخدم الخفيف في السنة</th><th>الزيادة على سعر أودو</th>
+              <th>المستخدمون يوميًا</th><th>الشركات</th><th>Standard، السنة الأولى</th><th>Custom، السنة الأولى</th><th>للمستخدم شهريًا (Standard)</th><th>المستخدم الخفيف في السنة</th><th>الزيادة على سعر أودو</th>
             </tr></thead>
             <tbody></tbody>
           </table>
@@ -130,12 +145,39 @@
         </div>
         <div class="table-wrap">
           <table id="licenceTable">
-            <thead><tr><th>المستخدمون</th><th>ترخيص أودو Standard، السنة الأولى</th><th>ترخيص Custom، السنة الأولى</th><th>التنفيذ المقترح</th><th>السنة الأولى كاملة</th><th>مع الضريبة</th></tr></thead>
+            <thead><tr><th>المستخدمون</th><th>ترخيص Standard، السنة الأولى</th><th>ترخيص Custom، السنة الأولى</th><th>التنفيذ المقترح</th><th>السنة الأولى كاملة</th><th>مع الضريبة</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
         <p class="tbl-note">الترخيص بسعر السنة الأولى: 7.25 دولار للمستخدم شهريًا للدفع السنوي (خصم 12 شهرًا على المستخدمين في الطلب الأول)، ثم 8.95 دولار، وCustom 13.40 ثم 16.40 دولار، والمستخدم الخفيف 2.90 دولار. أودو تصدر فواتيرها بالدولار.</p>
       </div>
+    </div>
+  </section>
+
+    <section id="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Standard أم Custom؟</h2>
+        <p>الخطتان تشملان كل تطبيقات أودو بنفس السعر لكل مستخدم داخل الخطة. الفرق في التخصيص وتعدد الشركات وواجهة الـAPI، وفي السعر.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>البند</th><th>Standard</th><th>Custom</th></tr></thead>
+          <tbody>
+            <tr><td>التطبيقات</td><td>كل تطبيقات أودو</td><td>كل تطبيقات أودو</td></tr>
+            <tr><td>السعر للمستخدم شهريًا، السنة الأولى</td><td><b>7.25 دولار = 392 ج.م</b></td><td><b>13.40 دولار = 725 ج.م</b></td></tr>
+            <tr><td>السعر المتجدد من السنة الثانية</td><td>8.95 دولار = 484 ج.م</td><td>16.40 دولار = 887 ج.م</td></tr>
+            <tr><td>الاستضافة</td><td>Odoo Online</td><td>Odoo Online، أو Odoo.sh، أو عندك</td></tr>
+            <tr><td>Odoo Studio</td><td>غير متاح</td><td>متاح</td></tr>
+            <tr><td>أكثر من شركة في قاعدة واحدة</td><td>غير متاح</td><td>متاح</td></tr>
+            <tr><td>واجهة API خارجية (JSON-RPC / XML-RPC)</td><td>غير متاحة</td><td>متاحة</td></tr>
+            <tr><td>تعديلات برمجية والذكاء الاصطناعي الوكيلي</td><td>غير متاح</td><td>متاح</td></tr>
+            <tr><td>الدعم والاستضافة والنسخ الاحتياطي والتحديثات</td><td>مشمولة: دعم بالبريد 24/5، نسخ احتياطي يومي، تحديثات</td><td>مشمولة بنفس الشروط</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">المصدر: odoo.com/pricing كما ظهر من مصر (قراءة 2 ديسمبر 2026). إضافة Odoo Studio أو شركة ثانية تنقل الحساب تلقائيًا إلى Custom. الأرقام بالجنيه محسوبة بسعر 54.08 ج.م للدولار.</p>
+      <p id="planDiffLine" style="margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#f2f7ff;border:1px solid #dbe7fb;font-size:14px;line-height:1.85;color:#22304d"></p>
     </div>
   </section>
 
@@ -251,3 +293,4 @@
 </script>
 </body>
 </html>
+
