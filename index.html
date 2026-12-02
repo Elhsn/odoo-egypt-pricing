@@ -43,6 +43,11 @@
 @media(max-width:700px){.app-grid{grid-template-columns:1fr}}
 </style>
 
+<style id="inputs-css">
+.mini-btn{font:inherit;font-size:12.5px;border:1px solid #0060EA;color:#0060EA;background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer;margin-inline-start:6px}
+.mini-btn:hover{background:#0060EA;color:#fff}
+</style>
+
 </head>
 <body>
 
@@ -191,7 +196,17 @@
               <span class="users-out"><input id="lightInput" type="number" min="0" max="500" value="0"> مستخدم</span>
             </div>
             <p class="hint">من يوافق أو يطّلع فقط أو يستخدم الخدمة الذاتية. سعره على قائمة أودو لمصر <b>2.90 دولار للمستخدم شهريًا</b>، أي <span id="lightRate"></span> ج.م للمستخدم في السنة، ويُحسب منفصلًا عن سعر الشركة.</p>
-            <div class="users-head" style="margin-top:18px"><b>خطة أودو</b><span class="users-out"><span id="planNameOut">لم تُحدد</span></span></div>
+            <div class="users-head" style="margin-top:16px">
+  <b>إجمالي الموظفين</b>
+  <span class="users-out"><input id="empInput" type="number" min="1" max="5000" value="20"> موظف</span>
+</div>
+<p class="hint" id="lightSuggest">القاعدة: من كل 10 موظفين، 4 يحتاجون دخول النظام للموافقات أو سجل الوقت أو المصروفات. لـ<b id="empOut">20</b> موظفًا نقترح <b id="lightSuggestNum">8</b> مستخدمين خفيفين بسعر 2.90 دولار للمستخدم شهريًا. <button type="button" class="mini-btn" id="applySuggest">طبّق الاقتراح</button></p>
+<div class="users-head" style="margin-top:16px">
+  <b>عدد الشركات أو الفروع</b>
+  <span class="users-out"><input id="compInput" type="number" min="1" max="20" value="1"> شركة</span>
+</div>
+<p class="hint" id="compLine">كل شركة إضافية تُحسب بساعات تنفيذ ثابتة: 8 ساعات في باقة الانطلاق و14 في باقتي الأعمال والمصنع. الترخيص لا يتغير بعدد الشركات؛ الزيادة في التنفيذ فقط.</p>
+<div class="users-head" style="margin-top:18px"><b>خطة أودو</b><span class="users-out"><span id="planNameOut">لم تُحدد</span></span></div>
             <div class="plan-choose">
               <button class="plan-opt" data-plan-tab="standard"><b>Standard</b><span>كل تطبيقات أودو لشركة واحدة، بلا تعديلات برمجية وبلا ربط نظام خارجي. 7.25 دولار للمستخدم شهريًا في السنة الأولى (392 ج.م)، وتتجدد بـ8.95 دولار (484 ج.م).</span></button>
               <button class="plan-opt" data-plan-tab="custom"><b>Custom</b><span>نفس التطبيقات، زائد أكثر من شركة في قاعدة واحدة، وOdoo Studio، وواجهة API خارجية، والتعديلات البرمجية. 13.40 دولار للمستخدم شهريًا في السنة الأولى (725 ج.م)، وتتجدد بـ16.40 دولار (887 ج.م).</span></button>
@@ -400,6 +415,7 @@
   document.getElementById('fx').textContent = window.PRICING.meta.fx;
   document.getElementById('ver').textContent = window.PRICING.meta.version;
 </script>
-<script src="catalog.js?v=1"></script>
+<script src="catalog.js?v=2"></script>
+<script src="calc2.js?v=1"></script>
 </body>
 </html>
