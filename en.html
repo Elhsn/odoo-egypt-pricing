@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odoo pricing in Egypt: company price and full cost breakdown | Digital Economics</title>
+<meta name="description" content="Odoo pricing in Egypt: one yearly price per company, or the full breakdown - Odoo's own licence, a fixed-price go-live and support by the hour. Price your company in a minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23123C8B'/><text x='16' y='22' font-size='15' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>DE</text></svg>">
+</head>
+<body style="font-family:Inter,'IBM Plex Sans Arabic',system-ui,sans-serif">
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top"><img src="de-logo.svg" alt="Digital Economics" class="logo"><span>Odoo Partner &middot; Egypt</span></a>
+    <nav class="nav">
+      <a href="#calc">Price it</a>
+      <a href="#pricing">Prices</a>
+      <a href="#packages">Go-live</a>
+      <a href="#faq">FAQ</a>
+      <a href="index.html">العربية</a>
+    </nav>
+    <a class="btn btn-primary" href="#quote">Get a written quote</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Odoo pricing in Egypt</div>
+      <h1 style="font-size:clamp(28px,3.6vw,46px)">One price per company a year<br><em>and every number shows its basis</em></h1>
+      <p class="lead">Odoo's own licence at its published Egypt price, a fixed-price go-live with a written live date, and support by the hour. See it as one number for the company, or itemised line by line. It is the same total either way.</p>
+      <p class="rule">Pricing rule: <b>Odoo's published price for the same user count + 15%</b>, rounded to the nearest EGP 5,000. Odoo prices as seen from Egypt on odoo.com (yearly billing, regular price), converted at <span id="fx"></span> EGP to the dollar.</p>
+      <div class="tabs-wrap">
+        <div class="tabs">
+          <button class="tab" data-layout-tab="a">One company price</button>
+          <button class="tab" data-layout-tab="b">Full breakdown</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap">
+      <div class="calc-grid">
+
+        <div class="card card-pad">
+          <h3 style="margin-bottom:6px">Which apps do you need?</h3>
+          <p class="hint" style="margin:0 0 16px">Your apps decide the suggested go-live package.</p>
+          <div class="apps" id="apps">
+            <label class="app on" data-app="accounting"><input type="checkbox" checked><span><b>Accounting &amp; e-invoicing</b><span>Accounting, tax, ETA e-invoice, sales invoicing</span></span></label>
+            <label class="app on" data-app="inventory"><input type="checkbox" checked><span><b>Inventory &amp; purchase</b><span>Inventory, purchase, warehouses</span></span></label>
+            <label class="app" data-app="crm"><input type="checkbox"><span><b>Sales &amp; CRM</b><span>Leads, quotations, pipeline</span></span></label>
+            <label class="app" data-app="manufacturing"><input type="checkbox"><span><b>Manufacturing</b><span>BOMs, quality, maintenance</span></span></label>
+            <label class="app" data-app="hr"><input type="checkbox"><span><b>HR &amp; payroll</b><span>Payroll, social insurance, income tax</span></span></label>
+            <label class="app" data-app="website"><input type="checkbox"><span><b>Website &amp; eCommerce</b><span>Website, store, customer portal</span></span></label>
+            <label class="app" data-app="pos"><input type="checkbox"><span><b>Point of sale</b><span>Branch counters</span></span></label>
+            <label class="app" data-app="projects"><input type="checkbox"><span><b>Projects &amp; helpdesk</b><span>Projects, tickets, field visits</span></span></label>
+            <label class="app wide" data-app="marketplace"><input type="checkbox"><span><b>Marketplace connectors</b><span>12 h setup</span></span></label>
+          </div>
+
+          <div class="users">
+            <div class="users-head">
+              <b>People who work in it every day</b>
+              <span class="users-out"><input id="usersInput" type="number" min="1" max="300" value="10"> users</span>
+            </div>
+            <input id="usersRange" type="range" min="1" max="300" value="10">
+            <div class="ticks"><span>1</span><span>50</span><span>150</span><span>300</span></div>
+            <p class="hint">Light users who only approve, view or use self-service are free.</p>
+            <details style="margin-top:8px">
+              <summary>Who counts as a light user?</summary>
+              <div class="body">
+                <p>Someone who does not create or edit records in their daily work: a manager approving requests, an employee submitting leave or an expense or reading a payslip, or your external accountant.</p>
+                <p>Anyone who issues an invoice, a purchase order or a stock move, or edits a price, is a daily user.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <aside class="plan">
+          <div class="plan-head">
+            <div class="eyebrow">Your price</div>
+            <h3 id="planTitle">—</h3>
+            <p id="planSub">—</p>
+          </div>
+          <div class="price">
+            <div class="now"><span id="planPrice">—</span> <small>EGP</small></div>
+            <div class="save" id="planDiff">—</div>
+          </div>
+          <div class="rows" id="planRows"></div>
+          <div class="total" id="planTotal"></div>
+          <p class="plan-foot">Go-live is paid in four parts: 35% / 30% / 25% / 10%. The subscription starts on go-live day, not at signing. Prices before 14% VAT.</p>
+          <a class="btn btn-primary" href="#quote">Get this in writing</a>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div data-layout-block="a">
+        <div class="section-head">
+          <h2>One company price: the band table</h2>
+          <p>One price per company a year, set by how many people work in Odoo every day. Your band is the smallest one that fits your users, and the companies included in each band are in the table.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="bandsTable">
+            <thead><tr>
+              <th>Daily users</th><th>Companies</th><th>Company price a year</th><th>With VAT</th><th>Per user a month</th><th>Odoo's price for the same users</th><th>Difference</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="tbl-note">The difference is the 15% that covers managing the subscription, Arabic-language support, upgrade coordination and follow-up, on top of the licence itself. Bands of 151 to 300 users are quoted in writing.</p>
+      </div>
+
+      <div data-layout-block="b">
+        <div class="section-head">
+          <h2>Full breakdown: licence + go-live + support</h2>
+          <p>Nothing hidden: the licence at Odoo's published Egypt price (billed in US dollars, with the EGP figure at the stated rate), a fixed-price go-live package, and support by the hour. The figures here are for year one.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="licenceTable">
+            <thead><tr><th>Users</th><th>Odoo Standard a year</th><th>Odoo Custom a year</th><th>Suggested go-live</th><th>First year, all in</th><th>With VAT</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="tbl-note">Licence at the first-year price: US$7.25 a user a month on yearly billing (a 12-month discount on the users in your first order), then US$8.95; Custom US$13.40 then US$16.40; light user US$2.90. Odoo invoices Egypt in US dollars.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Fixed-price go-live, with a written live date</h2>
+        <p>Every package has a scope, a price and a duration, and shows its hour equivalent at EGP 1,622 an hour (US$30). Each includes opening-data migration, recorded training and 30 days of follow-up after go-live.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="packagesTable">
+          <thead><tr><th>Package</th><th>Price</th><th>Hours</th><th>Fits</th><th>Go-live</th><th>Scope highlights</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="tbl-note">Payment: 35% at signing, 30% when the first e-invoice is issued from Odoo, 25% when the first full month is closed, 10% after 30 days with no critical issue.</p>
+      <details style="margin-top:18px">
+        <summary>Apps outside the package</summary>
+        <div class="body">
+          <p>Any app outside the package is added at fixed hours. Each extra company is 15% of the package, a marketplace connector is 12 hours, and each extra year of old history is 8 to 16 hours.</p>
+          <div class="table-wrap" style="margin-top:12px">
+            <table id="extrasTable"><thead><tr><th>App family</th><th>Hours</th><th>Price</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </details>
+      <details>
+        <summary>Support by the hour</summary>
+        <div class="body">
+          <p>Standard support is included in the package (Sunday to Thursday, 9am to 6pm). Anything beyond that is bought in hours at EGP 811 an hour (US$15).</p>
+          <div class="table-wrap" style="margin-top:12px">
+            <table id="supportTable"><thead><tr><th>Support pack</th><th>Price</th><th>Hour equivalent</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>What we commit to in writing</h2></div>
+      <div class="commit">
+        <div class="card card-pad"><h4>Fixed scope and price</h4><p>The package scope is written before we start and the price does not move. Anything outside it is priced in hours before work begins.</p></div>
+        <div class="card card-pad"><h4>Live date</h4><p>The live date is written in the quote. Any delay on our side is reported at once with a written recovery plan.</p></div>
+        <div class="card card-pad"><h4>Your data and code</h4><p>On exit you get, free, a full copy of the database, the files and the source of any module built for you.</p></div>
+        <div class="card card-pad"><h4>Licence in your name</h4><p>The Odoo subscription is registered to your company, and you can follow it with Odoo directly at any time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="soft">
+    <div class="wrap">
+      <div class="section-head"><h2>Questions</h2></div>
+      <details><summary>What does Odoo cost in Egypt?</summary><div class="body"><p>Odoo invoices Egypt in US dollars: Standard US$7.25 a user a month in year one (yearly billing), then US$8.95; Custom US$13.40 then US$16.40; light user US$2.90. That is the licence only, and implementation is separate.</p></div></details>
+      <details><summary>Why 15% above Odoo's price?</summary><div class="body"><p>The 15% covers managing the subscription in your name, Arabic-language support, upgrade coordination, light-user administration and one point of contact instead of dealing with Odoo directly.</p></div></details>
+      <details><summary>Which view should I choose?</summary><div class="body"><p>The same total. The single view puts it on one line; the breakdown shows who gets what. Pick whichever your finance team prefers.</p></div></details>
+      <details><summary>What does implementation cost?</summary><div class="body"><p>From EGP 85,000 for QuickStart (up to 10 users, live in 21 days), EGP 150,000 for Business and EGP 260,000 for Factory. Above 76 users it is scoped after a paid discovery, credited in full.</p></div></details>
+      <details><summary>Do light users cost extra?</summary><div class="body"><p>No. Light users are free, and so is your external accountant's login.</p></div></details>
+      <details><summary>Are prices with VAT?</summary><div class="body"><p>No. All prices are before 14% VAT, and every table shows the figure with VAT next to it.</p></div></details>
+      <details><summary>What if our user count grows?</summary><div class="body"><p>You move to the next band and pay only the difference, either at renewal or pro rata straight away, whichever you agree.</p></div></details>
+      <details><summary>Can we run it on our own server?</summary><div class="body"><p>Yes, outside the hosted plans, priced as a separate quote covering installation, hardening and backups.</p></div></details>
+      <details><summary>How is this different from buying from Odoo directly?</summary><div class="body"><p>Direct purchase is the licence only; implementation, training and Arabic support are separate and priced by the hour. Here go-live is fixed-price with a written live date, and support has a published hourly rate.</p></div></details>
+      <details><summary>Where is our data hosted?</summary><div class="body"><p>On Odoo's cloud, in the region you choose at contracting (Egypt or Europe), with daily backups.</p></div></details>
+    </div>
+  </section>
+
+  <section id="quote" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div><h2>Get your price in writing</h2><p>Tell us your team size and the apps you need, and you get one written quote valid for 30 days.</p></div>
+        <div class="btns">
+          <a class="btn btn-green" href="https://wa.me/201225169692" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" href="tel:+201225169692">+20 122 516 9692</a>
+          <a class="btn btn-ghost" href="mailto:info@de.com.eg">info@de.com.eg</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:10px"><img src="de-logo.svg" alt="Digital Economics" class="logo"><span>Odoo Partner &middot; Egypt</span></div>
+        <p style="max-width:280px">Odoo pricing in Egypt on a published basis: the licence, a fixed-price go-live and support by the hour.</p>
+      </div>
+      <div><h5>Apps</h5><ul><li>Accounting and e-invoicing</li><li>Sales and CRM</li><li>Inventory</li><li>Manufacturing</li><li>Payroll</li></ul></div>
+      <div><h5>Industries</h5><ul><li>Real estate and contracting</li><li>Trade and distribution</li><li>Retail</li><li>Manufacturing</li><li>Services</li></ul></div>
+      <div><h5>Compare</h5><ul><li>Odoo vs Dynamics 365</li><li>Odoo vs SAP</li><li>Odoo vs Zoho</li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="https://de.com.eg">de.com.eg</a></li><li><a href="index.html">العربية</a></li></ul></div>
+    </div>
+    <div class="legal"><span>&copy; 2026 Digital Economics. All rights reserved.</span><span>Prices before 14% VAT &middot; version <span id="ver"></span></span></div>
+  </div>
+</footer>
+
+<script src="pricing.js"></script>
+<script src="app.js"></script>
+<script>
+  document.getElementById('fx').textContent = window.PRICING.meta.fx;
+  document.getElementById('ver').textContent = window.PRICING.meta.version;
+</script>
+</body>
+</html>
