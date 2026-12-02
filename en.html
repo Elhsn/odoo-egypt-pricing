@@ -43,6 +43,11 @@
 @media(max-width:700px){.app-grid{grid-template-columns:1fr}}
 </style>
 
+<style id="inputs-css">
+.mini-btn{font:inherit;font-size:12.5px;border:1px solid #0060EA;color:#0060EA;background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer;margin-inline-start:6px}
+.mini-btn:hover{background:#0060EA;color:#fff}
+</style>
+
 </head>
 <body style="font-family:Inter,'IBM Plex Sans Arabic',system-ui,sans-serif">
 
@@ -191,7 +196,17 @@
               <span class="users-out"><input id="lightInput" type="number" min="0" max="500" value="0"> users</span>
             </div>
             <p class="hint">People who only approve, view or use self-service. On Odoo's Egypt list they are <b>US$2.90 a user a month</b>, about <span id="lightRate"></span> EGP a user a year, priced separately from the company price.</p>
-            <div class="users-head" style="margin-top:18px"><b>Odoo plan</b><span class="users-out"><span id="planNameOut">not chosen</span></span></div>
+            <div class="users-head" style="margin-top:16px">
+  <b>Total employees</b>
+  <span class="users-out"><input id="empInput" type="number" min="1" max="5000" value="20"> employees</span>
+</div>
+<p class="hint" id="lightSuggest">The rule: of every 10 employees, 4 need to sign in for approvals, timesheets or expenses. For <b id="empOut">20</b> employees we suggest <b id="lightSuggestNum">8</b> light users at US$2.90 a user a month. <button type="button" class="mini-btn" id="applySuggest">Apply the suggestion</button></p>
+<div class="users-head" style="margin-top:16px">
+  <b>Companies or branches</b>
+  <span class="users-out"><input id="compInput" type="number" min="1" max="20" value="1"> companies</span>
+</div>
+<p class="hint" id="compLine">Each extra company is charged at fixed implementation hours: 8 hours on the QuickStart package and 14 on Business and Factory. The licence does not change with the number of companies; only the implementation work does.</p>
+<div class="users-head" style="margin-top:18px"><b>Odoo plan</b><span class="users-out"><span id="planNameOut">not chosen</span></span></div>
             <div class="plan-choose">
               <button class="plan-opt" data-plan-tab="standard"><b>Standard</b><span>Every Odoo app for a single company, with no code changes and no external system calling the API. US$7.25 a user a month in year one (EGP 392), renewing at US$8.95 (EGP 484).</span></button>
               <button class="plan-opt" data-plan-tab="custom"><b>Custom</b><span>The same apps plus more than one company in one database, Odoo Studio, an external API and custom developments. US$13.40 a user a month in year one (EGP 725), renewing at US$16.40 (EGP 887).</span></button>
@@ -400,6 +415,7 @@
   document.getElementById('fx').textContent = window.PRICING.meta.fx;
   document.getElementById('ver').textContent = window.PRICING.meta.version;
 </script>
-<script src="catalog.js?v=1"></script>
+<script src="catalog.js?v=2"></script>
+<script src="calc2.js?v=1"></script>
 </body>
 </html>
