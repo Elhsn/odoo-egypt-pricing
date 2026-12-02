@@ -112,8 +112,11 @@
     return P.bands[P.bands.length - 1];
   }
   function pkgFor(users, hasMfg) {
+    var co = (window.CALC2 && window.CALC2.companies) ? window.CALC2.companies() : 1;
     if (users > 75) return P.packages[3];
     if (hasMfg) return P.packages[2];
+    if (co >= 6) return P.packages[2];
+    if (co >= 3) return P.packages[1];
     if (users <= 10) return P.packages[0];
     return P.packages[1];
   }
