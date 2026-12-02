@@ -38,7 +38,7 @@
       tables: {
         aHead: ['المستخدمون يوميًا', 'الشركات', 'سعر الشركة في السنة', 'مع الضريبة', 'للمستخدم شهريًا', 'المستخدم الخفيف في السنة', 'الزيادة على سعر أودو'],
         bHead: ['المستخدمون', 'ترخيص أودو Standard في السنة', 'ترخيص Custom في السنة', 'التنفيذ المقترح', 'السنة الأولى كاملة', 'مع الضريبة'],
-        pkgHead: ['الباقة', 'السعر', 'الساعات', 'تناسب', 'التشغيل', 'أهم ما فيها'],
+        pkgHead: ['الباقة', 'السعر', 'الساعات', 'سعر الساعة', 'تناسب', 'التشغيل', 'أهم ما فيها'],
         extraHead: ['مجموعة التطبيقات', 'الساعات', 'السعر'],
         supHead: ['حزمة الدعم', 'السعر', 'ما يعادلها']
       }
@@ -74,7 +74,7 @@
       tables: {
         aHead: ['Daily users', 'Companies', 'Company price a year', 'With VAT', 'Per user a month', 'Light user a year', 'Markup over Odoo'],
         bHead: ['Users', 'Odoo Standard a year', 'Odoo Custom a year', 'Suggested go-live', 'First year, all in', 'With VAT'],
-        pkgHead: ['Package', 'Price', 'Hours', 'Fits', 'Go-live', 'Scope highlights'],
+        pkgHead: ['Package', 'Price', 'Hours', 'Hourly rate', 'Fits', 'Go-live', 'Scope highlights'],
         extraHead: ['App family', 'Hours', 'Price'],
         supHead: ['Support pack', 'Price', 'Hour equivalent']
       }
@@ -102,7 +102,7 @@
     if (users <= 10) return P.packages[0];
     return P.packages[1];
   }
-  function pkgPrice(p) { return p.hours ? round5(p.hours * P.hourly) : null; }
+  function pkgPrice(p) { return p.hours ? round5(p.hours * (p.rate || P.hourly)) : null; }
 
   var state = { users: 10, light: 0, apps: ['accounting', 'inventory'], layout: 'a' };
 
@@ -243,7 +243,8 @@
         var pr = pkgPrice(p), t = S.pkgs[p.id];
         pt.innerHTML += '<tr><td><b>' + t.name + '</b></td>' +
           '<td><b>' + (pr ? money(pr) : S.from + money(P.discovery)) + ' ' + S.cur + '</b></td>' +
-          '<td>' + (p.hours ? p.hours : '—') + '</td><td>' + t.fits + '</td>' +
+          '<td>' + (p.hours ? p.hours : '—') + '</td>' +
+          '<td>' + (p.rate ? '$' + Math.round(p.rate / M.fx) : '—') + '</td><td>' + t.fits + '</td>' +
           '<td>' + (p.goLiveDays ? p.goLiveDays + (LANG === 'ar' ? ' يومًا' : ' days') : '—') + '</td>' +
           '<td>' + t.scope + '</td></tr>';
       });
