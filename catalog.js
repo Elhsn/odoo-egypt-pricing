@@ -50,6 +50,8 @@
       if (setOn(el, true)) auto[id] = true;
     });
     paint(sector);
+    var u = document.getElementById('usersInput');
+    if (u) u.dispatchEvent(new Event('change', { bubbles: true }));
   }
   chips.forEach(function (c) {
     c.addEventListener('click', function () { pick(c.getAttribute('data-sector')); });
@@ -61,5 +63,5 @@
       if (current) paint(current);
     });
   });
-  window.ODOO_CATALOG = { pick: pick, apps: apps };
+  window.ODOO_CATALOG = { pick: pick, apps: apps, sector: function () { return current; } };
 })();
