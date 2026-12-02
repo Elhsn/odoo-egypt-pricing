@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسعار أودو في مصر: سعر الشركة وتفصيل التكلفة | ديجيتال إيكونوميكس</title>
+<meta name="description" content="أسعار أودو في مصر: سعر سنوي واحد للشركة، أو تفصيل كامل — ترخيص أودو بسعرها المعلن، تنفيذ بسعر ثابت، ودعم بالساعة. احسب سعر شركتك في دقيقة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23123C8B'/><text x='16' y='22' font-size='15' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>DE</text></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top"><img src="de-logo.svg" alt="ديجيتال إيكونوميكس" class="logo"><span>Odoo Partner · مصر</span></a>
+    <nav class="nav">
+      <a href="#calc">احسب سعرك</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#packages">التنفيذ</a>
+      <a href="#faq">أسئلة</a>
+      <a href="en.html">English</a>
+    </nav>
+    <a class="btn btn-primary" href="#quote">اطلب عرضًا مكتوبًا</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">أسعار أودو في مصر</div>
+      <h1 style="font-size:clamp(28px,3.9vw,48px)">سعر واحد للشركة في السنة<br><em>وكل رقم بأساسه</em></h1>
+      <p class="lead">ترخيص أودو بسعرها المعلن لمصر، تنفيذ بسعر ثابت وتاريخ تشغيل، ودعم بساعات معروفة. اعرض السعر كرقم واحد للشركة، أو فصّله بندًا بندًا — الرقم واحد في الحالتين.</p>
+      <p class="rule">قاعدة التسعير: <b>سعر أودو المعلن لنفس عدد المستخدمين + 15%</b>، مقرّبًا لأقرب 5,000 ج.م. أسعار أودو كما تظهر من مصر على odoo.com (الدفع السنوي، السعر المعتاد)، والتحويل بسعر <span id="fx"></span> ج.م للدولار.</p>
+      <div class="tabs-wrap">
+        <div class="tabs">
+          <button class="tab" data-layout-tab="a">عرض السعر الواحد</button>
+          <button class="tab" data-layout-tab="b">تفصيل التكلفة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap">
+      <div class="calc-grid">
+
+        <div class="card card-pad">
+          <h3 style="margin-bottom:6px">أي التطبيقات تحتاج؟</h3>
+          <p class="hint" style="margin:0 0 16px">التطبيقات تحدد باقة التنفيذ المقترحة.</p>
+          <div class="apps" id="apps">
+            <label class="app on" data-app="accounting"><input type="checkbox" checked><span><b>المحاسبة والفاتورة الإلكترونية</b><span>محاسبة، ضريبة، فاتورة ETA، فواتير بيع</span></span></label>
+            <label class="app on" data-app="inventory"><input type="checkbox" checked><span><b>المخزون والمشتريات</b><span>مخزون، مشتريات، مستودعات</span></span></label>
+            <label class="app" data-app="crm"><input type="checkbox"><span><b>المبيعات وCRM</b><span>فرص، عروض أسعار، متابعة</span></span></label>
+            <label class="app" data-app="manufacturing"><input type="checkbox"><span><b>التصنيع</b><span>قوائم مواد، جودة، صيانة</span></span></label>
+            <label class="app" data-app="hr"><input type="checkbox"><span><b>الموارد البشرية والرواتب</b><span>رواتب، تأمينات، ضريبة كسب عمل</span></span></label>
+            <label class="app" data-app="website"><input type="checkbox"><span><b>الموقع والتجارة الإلكترونية</b><span>موقع، متجر، بوابة عملاء</span></span></label>
+            <label class="app" data-app="pos"><input type="checkbox"><span><b>نقاط البيع</b><span>كاشير للفروع</span></span></label>
+            <label class="app" data-app="projects"><input type="checkbox"><span><b>المشاريع وخدمة العملاء</b><span>مشاريع، تذاكر، زيارات</span></span></label>
+            <label class="app wide" data-app="marketplace"><input type="checkbox"><span><b>ربط المتاجر والمنصات</b><span>12 ساعة إعداد</span></span></label>
+          </div>
+
+          <div class="users">
+            <div class="users-head">
+              <b>من يعمل على النظام يوميًا</b>
+              <span class="users-out"><input id="usersInput" type="number" min="1" max="300" value="10"> مستخدم</span>
+            </div>
+            <input id="usersRange" type="range" min="1" max="300" value="10">
+            <div class="ticks"><span>1</span><span>50</span><span>150</span><span>300</span></div>
+            <p class="hint">المستخدمون الخفيفون — من يوافق أو يطّلع فقط أو يستخدم الخدمة الذاتية — مجانًا.</p>
+            <details style="margin-top:8px">
+              <summary>من يُحسب مستخدمًا خفيفًا؟</summary>
+              <div class="body">
+                <p>من لا ينشئ ولا يعدّل سجلات في عمله اليومي: مدير يوافق على طلبات، موظف يقدّم إجازة أو مصروفًا أو يطّلع على قسيمة راتبه، أو محاسبك الخارجي.</p>
+                <p>أما من يُصدر فاتورة أو أمر شراء أو حركة مخزون أو يعدّل سعرًا، فهو مستخدم يومي.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <aside class="plan">
+          <div class="plan-head">
+            <div class="eyebrow">عرضك</div>
+            <h3 id="planTitle">—</h3>
+            <p id="planSub">—</p>
+          </div>
+          <div class="price">
+            <div class="now"><span id="planPrice">—</span> <small>ج.م</small></div>
+            <div class="save" id="planDiff">—</div>
+          </div>
+          <div class="rows" id="planRows"></div>
+          <div class="total" id="planTotal"></div>
+          <p class="plan-foot">التنفيذ يُدفع على 4 أجزاء: 35% / 30% / 25% / 10%، والاشتراك يبدأ يوم التشغيل لا يوم التوقيع. الأسعار قبل ضريبة القيمة المضافة 14%.</p>
+          <a class="btn btn-primary" href="#quote">اطلب العرض مكتوبًا</a>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div data-layout-block="a">
+        <div class="section-head">
+          <h2>عرض السعر الواحد: جدول الشرائح</h2>
+          <p>سعر واحد للشركة في السنة، يحدده عدد من يعمل على النظام يوميًا. الشريحة هي أصغر شريحة تستوعب مستخدميك، والشركات المشمولة في كل شريحة مذكورة في الجدول.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="bandsTable">
+            <thead><tr>
+              <th>المستخدمون يوميًا</th><th>الشركات</th><th>سعر الشركة في السنة</th><th>مع الضريبة</th><th>للمستخدم شهريًا</th><th>سعر أودو لنفس العدد</th><th>الفرق</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="tbl-note">الفرق هو الـ15% التي تغطي إدارة الاشتراك والدعم بالعربية وتنسيق الترقيات والمتابعة، فوق الترخيص نفسه. الشرائح من 151 إلى 300 مستخدم يُسعَّر عرض مكتوب.</p>
+      </div>
+
+      <div data-layout-block="b">
+        <div class="section-head">
+          <h2>تفصيل التكلفة: ترخيص + تنفيذ + دعم</h2>
+          <p>لا شيء مخفي: الترخيص بسعر أودو المعلن لمصر (بالدولار، والسعر بالجنيه محسوب بسعر الصرف المعلن)، والتنفيذ باقة بسعر ثابت، والدعم بالساعة. الأرقام هنا للسنة الأولى.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="licenceTable">
+            <thead><tr><th>المستخدمون</th><th>ترخيص أودو Standard في السنة</th><th>ترخيص Custom في السنة</th><th>التنفيذ المقترح</th><th>السنة الأولى كاملة</th><th>مع الضريبة</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="tbl-note">الترخيص بسعر السنة الأولى: 7.25 دولار للمستخدم شهريًا للدفع السنوي (خصم 12 شهرًا على المستخدمين في الطلب الأول)، ثم 8.95 دولار، وCustom 13.40 ثم 16.40 دولار، والمستخدم الخفيف 2.90 دولار. أودو تصدر فواتيرها بالدولار.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>التنفيذ بسعر ثابت، وتاريخ تشغيل مكتوب</h2>
+        <p>كل باقة لها نطاق وسعر ومدة، ومعها ما يعادلها بالساعات على سعر 1,622 ج.م للساعة (30 دولارًا). كل باقة تشمل ترحيل البيانات الافتتاحية وتدريبًا مسجلًا و30 يومًا متابعة بعد التشغيل.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="packagesTable">
+          <thead><tr><th>الباقة</th><th>السعر</th><th>الساعات</th><th>تناسب</th><th>التشغيل</th><th>أهم ما فيها</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="tbl-note">الدفع: 35% عند التوقيع، 30% عند أول فاتورة إلكترونية من النظام، 25% عند إغلاق أول شهر كامل، 10% بعد 30 يومًا بلا ملاحظات حرجة.</p>
+      <details style="margin-top:18px">
+        <summary>تطبيقات خارج الباقة</summary>
+        <div class="body">
+          <p>أي تطبيق خارج نطاق الباقة يُضاف بساعات ثابتة. كل شركة إضافية 15% من سعر الباقة، وربط المتجر 12 ساعة، وكل سنة إضافية من التاريخ القديم 8–16 ساعة.</p>
+          <div class="table-wrap" style="margin-top:12px">
+            <table id="extrasTable"><thead><tr><th>مجموعة التطبيقات</th><th>الساعات</th><th>السعر</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </details>
+      <details>
+        <summary>الدعم بالساعة</summary>
+        <div class="body">
+          <p>الدعم القياسي مشمول في الباقة (الأحد إلى الخميس، 9 صباحًا إلى 6 مساءً). ما زاد يُشترى بساعات على سعر 811 ج.م للساعة (15 دولارًا).</p>
+          <div class="table-wrap" style="margin-top:12px">
+            <table id="supportTable"><thead><tr><th>حزمة الدعم</th><th>السعر</th><th>ما يعادلها</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>ما نتعهد به كتابةً</h2></div>
+      <div class="commit">
+        <div class="card card-pad"><h4>نطاق وسعر ثابتان</h4><p>نطاق الباقة مكتوب قبل البدء، وسعرها لا يتغير. أي طلب خارج النطاق يُسعَّر بالساعات قبل تنفيذه.</p></div>
+        <div class="card card-pad"><h4>تاريخ تشغيل</h4><p>تاريخ التشغيل مكتوب في العرض. أي تأخير من جانبنا يُبلَّغ به فورًا مع خطة تعويض مكتوبة.</p></div>
+        <div class="card card-pad"><h4>بياناتك وكودك لك</h4><p>عند الخروج تحصل مجانًا على نسخة كاملة من قاعدة البيانات والملفات ومصدر أي وحدات بُنيت لك.</p></div>
+        <div class="card card-pad"><h4>الترخيص باسمك</h4><p>اشتراك أودو يُسجَّل باسم شركتك، ويمكنك متابعته مع أودو مباشرة في أي وقت.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="soft">
+    <div class="wrap">
+      <div class="section-head"><h2>أسئلة</h2></div>
+      <details><summary>ما هو سعر أودو في مصر؟</summary><div class="body"><p>أودو تصدر فواتيرها لمصر بالدولار: Standard 7.25 دولار للمستخدم شهريًا في السنة الأولى (دفع سنوي) ثم 8.95 دولار، وCustom 13.40 ثم 16.40 دولار، والمستخدم الخفيف 2.90 دولار. الترخيص وحده، والتنفيذ منفصل.</p></div></details>
+      <details><summary>لماذا +15% فوق سعر أودو؟</summary><div class="body"><p>الـ15% تغطي إدارة الاشتراك باسمك، ودعمًا بالعربية، وتنسيق الترقيات، ومتابعة المستخدمين الخفيفين، ونقطة تواصل واحدة بدل التعامل مع أودو مباشرة.</p></div></details>
+      <details><summary>أيهما أختار: العرض الواحد أم التفصيل؟</summary><div class="body"><p>نفس الرقم. العرض الواحد يجمعه لك في سطر واحد، والتفصيل يريك من يأخذ ماذا. اختر ما يريح إدارتك المالية.</p></div></details>
+      <details><summary>كم يكلّف التنفيذ؟</summary><div class="body"><p>من 85,000 ج.م لباقة الانطلاق (حتى 10 مستخدمين، تشغيل في 21 يومًا)، و150,000 ج.م للأعمال، و260,000 ج.م للمصنع، وما فوق 76 مستخدمًا يُقدَّر بعد استكشاف مدفوع يُخصم كاملًا.</p></div></details>
+      <details><summary>هل المستخدمون الخفيفون بمقابل؟</summary><div class="body"><p>لا. المستخدم الخفيف مجاني، وكذلك دخول محاسبك الخارجي.</p></div></details>
+      <details><summary>هل الأسعار شاملة الضريبة؟</summary><div class="body"><p>لا، كل الأسعار قبل ضريبة القيمة المضافة 14%، وتظهر مع الضريبة في كل جدول.</p></div></details>
+      <details><summary>ماذا لو زاد عدد المستخدمين؟</summary><div class="body"><p>تنتقل للشريحة التالية بفرق السعر فقط عند التجديد أو فورًا بالتناسب، حسب ما تتفق عليه.</p></div></details>
+      <details><summary>هل يمكن التشغيل على سيرفرنا؟</summary><div class="body"><p>نعم، خارج باقات الاستضافة، ويُسعَّر عرضًا منفصلًا يشمل التثبيت والتأمين والنسخ الاحتياطي.</p></div></details>
+      <details><summary>ما الفرق بين هذا وبين الشراء من أودو مباشرة؟</summary><div class="body"><p>الشراء المباشر ترخيص فقط، والتنفيذ والتدريب والدعم بالعربية منفصلون ويُسعَّرون بالساعة. هنا التنفيذ بسعر ثابت وتاريخ تشغيل، والدعم له سعر ساعة معلن.</p></div></details>
+      <details><summary>أين تُحفظ بياناتنا؟</summary><div class="body"><p>على سحابة أودو، وتختار منطقة البيانات (مصر أو أوروبا) عند التعاقد، ونسخ احتياطي يومي.</p></div></details>
+    </div>
+  </section>
+
+  <section id="quote" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div><h2>اعرف سعرك مكتوبًا</h2><p>قل لنا حجم فريقك والتطبيقات التي تحتاجها، وتأخذ عرضًا واحدًا مكتوبًا صالحًا 30 يومًا.</p></div>
+        <div class="btns">
+          <a class="btn btn-green" href="https://wa.me/201225169692" target="_blank" rel="noopener">واتساب</a>
+          <a class="btn btn-ghost" href="tel:+201225169692" dir="ltr">+20 122 516 9692</a>
+          <a class="btn btn-ghost" href="mailto:info@de.com.eg">info@de.com.eg</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:10px"><img src="de-logo.svg" alt="ديجيتال إيكونوميكس" class="logo"><span>Odoo Partner · مصر</span></div>
+        <p style="max-width:280px">أسعار أودو في مصر بأساس معلن: ترخيص أودو، تنفيذ بسعر ثابت، ودعم بالساعة.</p>
+      </div>
+      <div><h5>التطبيقات</h5><ul><li>المحاسبة والفاتورة الإلكترونية</li><li>المبيعات وCRM</li><li>المخزون</li><li>التصنيع</li><li>الرواتب</li></ul></div>
+      <div><h5>القطاعات</h5><ul><li>التطوير العقاري والمقاولات</li><li>التجارة والتوزيع</li><li>التجزئة</li><li>التصنيع</li><li>الخدمات</li></ul></div>
+      <div><h5>المقارنة</h5><ul><li>أودو مقابل Dynamics 365</li><li>أودو مقابل SAP</li><li>أودو مقابل Zoho</li></ul></div>
+      <div><h5>الشركة</h5><ul><li><a href="https://de.com.eg">de.com.eg</a></li><li><a href="en.html">English</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 ديجيتال إيكونوميكس. كل الحقوق محفوظة.</span><span>الأسعار قبل ضريبة القيمة المضافة 14% · نسخة <span id="ver"></span></span></div>
+  </div>
+</footer>
+
+<script src="pricing.js"></script>
+<script src="app.js"></script>
+<script>
+  document.getElementById('fx').textContent = window.PRICING.meta.fx;
+  document.getElementById('ver').textContent = window.PRICING.meta.version;
+</script>
+</body>
+</html>
