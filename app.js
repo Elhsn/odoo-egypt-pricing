@@ -194,7 +194,9 @@
   });
 
   function render() {
-    var u = state.users, band = bandFor(u), hasMfg = state.apps.indexOf('manufacturing') > -1;
+    var u = state.users, band = bandFor(u);
+    var sec = (window.ODOO_CATALOG && window.ODOO_CATALOG.sector) ? window.ODOO_CATALOG.sector() : null;
+    var hasMfg = state.apps.indexOf('manufacturing') > -1 || sec === 'realestate' || sec === 'manufacturing';
     var pkg = pkgFor(u, hasMfg), pp = pkgPrice(pkg);
     var plan = state.layout === 'a' ? S.planA : S.planB;
 
