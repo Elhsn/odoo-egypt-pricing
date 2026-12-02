@@ -32,13 +32,13 @@ window.PRICING = {
     { id: "b300", cap: 151, companies: "∞", from: true }
   ],
 
-  /* باقات التنفيذ: الساعات × سعر الساعة 30 دولارًا = 1,622.4 ج.م */
+  /* باقات التنفيذ: الساعات × سعر الساعة (30 دولارًا = 1,622.4 ج.م، 25 دولارًا = 1,352 ج.م) */
   hourly: 1622.4,
   supportHourly: 811.2,
   packages: [
-    { id: "quick", hours: 52, fitsCap: 10, goLiveDays: 21 },
-    { id: "business", hours: 92, fitsCap: 75, goLiveDays: 45 },
-    { id: "factory", hours: 159, fitsCap: 75, goLiveDays: 70 },
+    { id: "quick", hours: 120, rate: 1622.4, fitsCap: 10, goLiveDays: 21 },
+    { id: "business", hours: 200, rate: 1352, fitsCap: 75, goLiveDays: 45 },
+    { id: "factory", hours: 267, rate: 1352, fitsCap: 75, goLiveDays: 70 },
     { id: "scale", hours: null, fitsCap: 9999, goLiveDays: null }
   ],
   discovery: 25000,
@@ -54,5 +54,12 @@ window.PRICING = {
     { id: "prj", hours: 16 }
   ],
 
-  supportPacks: [10, 25, 50]
+  supportPacks: [10, 25, 50],
+
+  /* مستويات الدعم: سعر الساعة = 811 ج.م × المعامل */
+  supportSla: [
+    { id: "std", mult: 1, rate: 811.2 },
+    { id: "pri", mult: 1.25, rate: 1014 },
+    { id: "crit", mult: 1.5, rate: 1216.8 }
+  ]
 };
