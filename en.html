@@ -119,7 +119,7 @@
             <tbody></tbody>
           </table>
         </div>
-        <p class="tbl-note">The price is Odoo's published licence price on odoo.com for the same user count, converted from dollars at <span id="fx"></span> EGP to the dollar (2 December 2026, open.er-api.com), with no markup from Digital Economics. The go-live package and the support are separate lines at their own published prices further down. Bands of 151 to 300 users are quoted in writing.</p>
+        <p class="tbl-note">The price is Odoo's published licence price on odoo.com for the same user count, converted from dollars at <span id="fx"></span> EGP to the dollar (2 December 2026, open.er-api.com), with no markup from Digital Economics. The go-live package and the support are separate lines at their own published prices further down. The band is a ceiling: you pay for the smallest band that fits your user count, so a company with 7 users falls in the 10-user band. Bands of 151 to 300 users are quoted in writing.</p>
       </div>
 
       <div data-layout-block="b">
@@ -142,11 +142,11 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Fixed-price go-live, with a written live date</h2>
-        <p>Every package has a scope, a price and a duration, and shows its hour equivalent at EGP 1,622 an hour (US$30). Each includes opening-data migration, recorded training and 30 days of follow-up after go-live.</p>
+        <p>Every package states its scope, price, duration and hours: QuickStart is 120 hours at US$30 an hour, Business 200 hours at US$25, Factory 267 hours at US$25. Each includes opening-data migration, recorded training and 30 days of follow-up after go-live.</p>
       </div>
       <div class="table-wrap">
         <table id="packagesTable">
-          <thead><tr><th>Package</th><th>Price</th><th>Hours</th><th>Fits</th><th>Go-live</th><th>Scope highlights</th></tr></thead>
+          <thead><tr><th>Package</th><th>Price</th><th>Hours</th><th>Hourly rate</th><th>Fits</th><th>Go-live</th><th>Scope highlights</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -160,15 +160,26 @@
           </div>
         </div>
       </details>
-      <details>
-        <summary>Support by the hour</summary>
-        <div class="body">
-          <p>Standard support is included in the package (Sunday to Thursday, 9am to 6pm). Anything beyond that is bought in hours at EGP 811 an hour (US$15).</p>
-          <div class="table-wrap" style="margin-top:12px">
-            <table id="supportTable"><thead><tr><th>Support pack</th><th>Price</th><th>Hour equivalent</th></tr></thead><tbody></tbody></table>
-          </div>
-        </div>
-      </details>
+      <div class="section-head" style="margin-top:38px">
+        <h2>Support: three SLA levels</h2>
+        <p>The same team at three response speeds. Pick the level, then buy hours in advance or pay as you go - the hourly rate is the same either way.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="sla">
+          <thead><tr><th>Term</th><th>Standard</th><th>Priority</th><th>Critical</th></tr></thead>
+          <tbody>
+            <tr><td><b>Coverage</b></td><td>Sunday to Thursday, 9:00-17:00</td><td>Sunday to Thursday, 8:00-20:00</td><td>24/7 for critical incidents, 12x5 otherwise</td></tr>
+            <tr><td><b>Channels</b></td><td>Email and WhatsApp</td><td>Email, WhatsApp and phone</td><td>Direct line, named engineer, weekly review</td></tr>
+            <tr><td><b>Response time</b></td><td>8 business hours</td><td>4 business hours</td><td>2 hours, 30 minutes for a critical incident</td></tr>
+            <tr><td><b>Critical incident</b></td><td>Within one business day</td><td>Within 4 business hours</td><td>24/7 within 30 minutes</td></tr>
+            <tr><td><b>Hourly rate</b></td><td>EGP 811</td><td>EGP 1,014</td><td>EGP 1,217</td></tr>
+            <tr><td><b>10 hours in advance</b></td><td>EGP 8,000</td><td>EGP 10,000</td><td>EGP 12,000</td></tr>
+            <tr><td><b>25 hours in advance</b></td><td>EGP 20,000</td><td>EGP 25,000</td><td>EGP 30,000</td></tr>
+            <tr><td><b>50 hours in advance</b></td><td>EGP 41,000</td><td>EGP 51,000</td><td>EGP 61,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">Prepaid hours are valid for 12 months from purchase and are drawn down oldest first. Priority is EGP 811 x 1.25 an hour and Critical is x 1.5. Not covered: building new functionality (priced as a project) and outages in third-party systems (telecoms, banks, the tax authority), which we chase on your behalf without charging waiting time.</p>
     </div>
   </section>
 
@@ -190,7 +201,7 @@
       <details><summary>What does Odoo cost in Egypt?</summary><div class="body"><p>Odoo invoices Egypt in US dollars: Standard US$7.25 a user a month in year one (yearly billing), then US$8.95; Custom US$13.40 then US$16.40; light user US$2.90. That is the licence only, and implementation is separate.</p></div></details>
       <details><summary>Do I pay more than Odoo's published price?</summary><div class="body"><p>No. The licence is Odoo's published price for the same user count, at the same exchange rate, with no markup from us. We are paid for the go-live and the support, and both are published on this page: the packages at a fixed price and support at a stated hourly rate.</p></div></details>
       <details><summary>Which view should I choose?</summary><div class="body"><p>The same total. The single view puts it on one line; the breakdown shows who gets what. Pick whichever your finance team prefers.</p></div></details>
-      <details><summary>What does implementation cost?</summary><div class="body"><p>From EGP 85,000 for QuickStart (up to 10 users, live in 21 days), EGP 150,000 for Business and EGP 260,000 for Factory. Above 76 users it is scoped after a paid discovery, credited in full.</p></div></details>
+      <details><summary>What does implementation cost?</summary><div class="body"><p>EGP 195,000 for QuickStart (120 hours, up to 10 users, live in 21 days), EGP 270,000 for Business (200 hours) and EGP 360,000 for Factory (267 hours). Above 76 users it is scoped after a paid discovery, credited in full.</p></div></details>
       <details><summary>Do light users cost extra?</summary><div class="body"><p>Yes, but far less: US$2.90 a user a month on Odoo's Egypt list, about <span class="lr"></span> EGP a user a year at the published rate. They have their own field in the calculator, their own column in the band table, and they are added to the licence in the breakdown. Your external accountant's login is free.</p></div></details>
       <details><summary>Are prices with VAT?</summary><div class="body"><p>No. All prices are before 14% VAT, and every table shows the figure with VAT next to it.</p></div></details>
       <details><summary>What if our user count grows?</summary><div class="body"><p>You move to the next band and pay only the difference, either at renewal or pro rata straight away, whichever you agree.</p></div></details>
