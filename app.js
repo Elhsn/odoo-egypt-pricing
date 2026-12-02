@@ -79,6 +79,7 @@
 
   var M = P.meta;
   function round5(n) { return Math.round(n / M.roundTo) * M.roundTo; }
+  function round1k(n) { return Math.round(n / 1000) * 1000; }
   function odooAnnual(cap, plan, which) {
     var rate = P.odoo[plan || 'standard'][which || 'after'];
     return rate * 12 * cap * M.fx;
@@ -243,7 +244,7 @@
     if (st) {
       st.innerHTML = '';
       P.supportPacks.forEach(function (h) {
-        st.innerHTML += '<tr><td>' + h + (LANG === 'ar' ? ' ساعة' : ' hours') + '</td><td>' + money(round5(h * P.supportHourly)) + ' ' + S.cur + '</td><td>' + money(P.supportHourly) + ' ' + S.cur + ' / ' + (LANG === 'ar' ? 'ساعة' : 'hour') + '</td></tr>';
+        st.innerHTML += '<tr><td>' + h + (LANG === 'ar' ? ' ساعة' : ' hours') + '</td><td>' + money(round1k(h * P.supportHourly)) + ' ' + S.cur + '</td><td>' + money(P.supportHourly) + ' ' + S.cur + ' / ' + (LANG === 'ar' ? 'ساعة' : 'hour') + '</td></tr>';
       });
     }
   }
