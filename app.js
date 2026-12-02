@@ -18,7 +18,7 @@
         scale: { name: 'التوسع', fits: 'أكثر من 76 مستخدمًا', scope: 'يُقدَّر بعد استكشاف مدفوع بـ 25,000 ج.م، يُخصم كاملًا من سعر الباقة' }
       },
       extras: { mfg: 'التصنيع وقوائم المواد والجودة', acc: 'المحاسبة والفاتورة الإلكترونية', inv: 'المخزون والمشتريات', hr: 'الموارد البشرية والرواتب', web: 'الموقع والتجارة الإلكترونية', crm: 'المبيعات وCRM', pos: 'نقاط البيع', prj: 'المشاريع وخدمة العملاء' },
-      choose: { title: 'اختر خطة أودو أولًا', sub: 'السعر يعتمد على الخطة: Standard أو Custom. اختر واحدة ليظهر السعر والفرق.', row: 'الخطة', hint: 'لم تُحدد خطة بعد', short: 'اختر الخطة' },
+      choose: { title: 'اختر خطة أودو أولًا', sub: 'السعر يعتمد على الخطة: Standard أو Custom. اختر واحدة ليظهر السعر والفرق.', diffLabel: 'الفرق بين Standard و Custom لعددك', row: 'الخطة', hint: 'لم تُحدد خطة بعد', short: 'اختر الخطة' },
       diff: 'الفرق بين Custom وStandard لعددك ({u} مستخدمًا) = {d} {cur} في السنة الأولى، أي {p} {cur} للمستخدم شهريًا. الفرق كله في التخصيص وتعدد الشركات وواجهة API، لا في التطبيقات.',
       exact: {
         choose: 'اختر خطة أودو أولًا ليظهر الفرق بين سعر أودو المعلن لعددك وسعر الشريحة.',
@@ -61,7 +61,7 @@
         scale: { name: 'Scale', fits: 'More than 76 users', scope: 'Scoped after a paid EGP 25,000 discovery, credited in full against the package' }
       },
       extras: { mfg: 'Manufacturing, BOMs and quality', acc: 'Accounting and e-invoicing', inv: 'Inventory and purchase', hr: 'HR and payroll', web: 'Website and eCommerce', crm: 'Sales and CRM', pos: 'Point of sale', prj: 'Projects and helpdesk' },
-      choose: { title: 'Choose an Odoo plan first', sub: 'The price depends on the plan: Standard or Custom. Pick one to see the price and the difference.', row: 'Plan', hint: 'No plan chosen yet', short: 'Choose a plan' },
+      choose: { title: 'Choose an Odoo plan first', sub: 'The price depends on the plan: Standard or Custom. Pick one to see the price and the difference.', diffLabel: 'The gap between Standard and Custom for your count', row: 'Plan', hint: 'No plan chosen yet', short: 'Choose a plan' },
       diff: 'The difference between Custom and Standard for your count ({u} users) is {d} {cur} in year one, which is {p} {cur} a user a month. All of it is customisation, multi-company and API access, not apps.',
       exact: {
         choose: "Choose an Odoo plan first to see the difference between Odoo's price for your count and the band price.",
@@ -112,11 +112,8 @@
     return P.bands[P.bands.length - 1];
   }
   function pkgFor(users, hasMfg) {
-    var co = (window.CALC2 && window.CALC2.companies) ? window.CALC2.companies() : 1;
     if (users > 75) return P.packages[3];
     if (hasMfg) return P.packages[2];
-    if (co >= 6) return P.packages[2];
-    if (co >= 3) return P.packages[1];
     if (users <= 10) return P.packages[0];
     return P.packages[1];
   }
@@ -209,7 +206,7 @@
         row('Custom', money(odooAnnual(u, 'custom', 'first')) + ' ' + S.cur + ' / ' + S.year, true);
       total.innerHTML = '';
       $('#planPrice').textContent = '—';
-      $('#planDiff').textContent = S.choose.sub;
+      $('#planDiff').textContent = S.choose.diffLabel + ': ' + money(odooAnnual(u, 'custom', 'first') - odooAnnual(u, 'standard', 'first')) + ' ' + S.cur + ' / ' + S.year;
     } else if (state.layout === 'a') {
       var pa = priceA(band.cap);
       var aSum = pa + lt;
