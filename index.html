@@ -18,6 +18,31 @@
   .plan-opt span{font-size:13px;line-height:1.7;color:#4a5773;font-weight:400}
   .plan-opt.active{border-color:#0060EA;background:#f5f9ff;box-shadow:0 4px 14px rgba(0,96,234,.10)}
   </style>
+
+<style id="catalog-css">
+.sectors{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.sectors-label{font-size:13px;color:#5b6b8c;margin-inline-end:2px}
+.sector{border:1px solid #d8e0ef;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer;color:#23324d;transition:.15s}
+.sector:hover{border-color:#b9c9e6}
+.sector.on{background:#0060EA;border-color:#0060EA;color:#fff}
+.sector-all{border-style:dashed}
+.sector-note{font-size:13px;color:#5b6b8c;margin:0 0 16px;line-height:1.6}
+.apps{display:block}
+.app-group{margin:0 0 16px}
+.app-group-h{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#7a88a6;margin:0 0 8px;font-weight:600}
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.app-grid .app{gap:10px;align-items:flex-start}
+.app span.app-ico{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;background:#eef3fd;color:#0060EA;font-size:0}
+.app span.app-ico svg{width:16px;height:16px}
+.app span.app-txt{display:flex;flex-direction:column;gap:2px}
+.app .app-txt b{font-size:14px}
+.app .app-txt span{font-size:12.5px;color:#5b6b8c;line-height:1.5}
+.app.hide{display:none}
+.app.out-of-sector{border-style:dashed}
+.tag-custom{display:inline-block;font-style:normal;font-size:10.5px;background:#fff2e0;color:#a35b00;border-radius:6px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle;font-weight:600}
+@media(max-width:700px){.app-grid{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body>
 
@@ -57,18 +82,102 @@
 
         <div class="card card-pad">
           <h3 style="margin-bottom:6px">أي التطبيقات تحتاج؟</h3>
-          <p class="hint" style="margin:0 0 16px">التطبيقات تحدد باقة التنفيذ المقترحة.</p>
-          <div class="apps" id="apps">
-            <label class="app on" data-app="accounting"><input type="checkbox" checked><span><b>المحاسبة والفاتورة الإلكترونية</b><span>محاسبة، ضريبة، فاتورة ETA، فواتير بيع</span></span></label>
-            <label class="app on" data-app="inventory"><input type="checkbox" checked><span><b>المخزون والمشتريات</b><span>مخزون، مشتريات، مستودعات</span></span></label>
-            <label class="app" data-app="crm"><input type="checkbox"><span><b>المبيعات وCRM</b><span>فرص، عروض أسعار، متابعة</span></span></label>
-            <label class="app" data-app="manufacturing"><input type="checkbox"><span><b>التصنيع</b><span>قوائم مواد، جودة، صيانة</span></span></label>
-            <label class="app" data-app="hr"><input type="checkbox"><span><b>الموارد البشرية والرواتب</b><span>رواتب، تأمينات، ضريبة كسب عمل</span></span></label>
-            <label class="app" data-app="website"><input type="checkbox"><span><b>الموقع والتجارة الإلكترونية</b><span>موقع، متجر، بوابة عملاء</span></span></label>
-            <label class="app" data-app="pos"><input type="checkbox"><span><b>نقاط البيع</b><span>كاشير للفروع</span></span></label>
-            <label class="app" data-app="projects"><input type="checkbox"><span><b>المشاريع وخدمة العملاء</b><span>مشاريع، تذاكر، زيارات</span></span></label>
-            <label class="app wide" data-app="marketplace"><input type="checkbox"><span><b>ربط المتاجر والمنصات</b><span>12 ساعة إعداد</span></span></label>
-          </div>
+          <p class="hint" style="margin:0 0 16px">اختر ما تحتاجه فعلًا. كل تطبيق تختاره يدخل في نطاق التنفيذ، وباقة التنفيذ المقترحة تتبعه.</p>
+          <div class="sectors" id="sectors">
+  <span class="sectors-label">نشاطك</span>
+  <button type="button" class="sector" data-sector="realestate">تطوير عقاري</button>
+  <button type="button" class="sector" data-sector="trade">توزيع وتجارة</button>
+  <button type="button" class="sector" data-sector="retail">تجزئة</button>
+  <button type="button" class="sector" data-sector="manufacturing">تصنيع</button>
+  <button type="button" class="sector" data-sector="services">خدمات</button>
+  <button type="button" class="sector sector-all" data-sector="all">كل التطبيقات</button>
+</div>
+<p class="sector-note" id="sectorNote">كل تطبيقات أودو، بما فيها ما لا يستخدمه نشاطك افتراضيًا.</p>
+<div class="apps" id="apps">
+  <div class="app-group" data-group="fin">
+    <h4 class="app-group-h">المالية</h4>
+    <div class="app-grid">
+      <label class="app" data-app="accounting" data-sectors="trade,retail,manufacturing,realestate,services"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="app-txt"><b>المحاسبة</b><span>محاسبة عامة، ضريبة القيمة المضافة، فاتورة إلكترونية ETA</span></span></label>
+      <label class="app" data-app="invoicing" data-sectors="trade,retail,manufacturing,realestate,services"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M3 5h2l2.4 10h10L20 8H6"/></svg></span><span class="app-txt"><b>الفوترة</b><span>فواتير بيع وشراء ومتابعة التحصيل</span></span></label>
+      <label class="app" data-app="expenses" data-sectors="trade,manufacturing,realestate,services"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><span class="app-txt"><b>المصروفات</b><span>مصروفات الموظفين بموافقات وصور إيصالات</span></span></label>
+      <label class="app" data-app="spreadsheet" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V7l5 3v10z"/><path d="M7 20v-3M12 20v-3M17 20v-3"/></svg></span><span class="app-txt"><b>جداول التحليل</b><span>تحليل أرقامك في جداول مرتبطة بالنظام</span></span></label>
+      <label class="app" data-app="documents" data-sectors="realestate,manufacturing"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15 20c0-2.4 1.3-4.4 3-5"/></svg></span><span class="app-txt"><b>المستندات</b><span>أرشيف مركزي للمستندات بصلاحيات</span></span></label>
+    </div>
+  </div>
+  <div class="app-group" data-group="sales">
+    <h4 class="app-group-h">المبيعات</h4>
+    <div class="app-grid">
+      <label class="app" data-app="crm" data-sectors="trade,retail,manufacturing,realestate,services"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V6M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="9" width="3" height="8"/><rect x="17" y="5" width="3" height="12"/></svg></span><span class="app-txt"><b>المبيعات وCRM</b><span>فرص وعروض أسعار ومتابعة</span></span></label>
+      <label class="app" data-app="sales" data-sectors="trade,retail,manufacturing,realestate,services"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><span class="app-txt"><b>أوامر البيع</b><span>أوامر بيع وفواتير وخصومات</span></span></label>
+      <label class="app" data-app="pos" data-sectors="retail,trade"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v8H3z"/><path d="M13 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><span class="app-txt"><b>نقاط البيع</b><span>كاشير للفروع بطرق دفع متعددة</span></span></label>
+      <label class="app" data-app="subscriptions" data-sectors="services"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><span class="app-txt"><b>الاشتراكات</b><span>عقود متكررة وفوترة دورية</span></span></label>
+      <label class="app" data-app="rental" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="app-txt"><b>الإيجار</b><span>تأجير أصناف ومتابعة الإرجاع</span></span></label>
+    </div>
+  </div>
+  <div class="app-group" data-group="ops">
+    <h4 class="app-group-h">العمليات وسلسلة التوريد</h4>
+    <div class="app-grid">
+      <label class="app" data-app="inventory" data-sectors="trade,retail,manufacturing"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="app-txt"><b>المخزون</b><span>مستودعات متعددة وتحويلات وجرد</span></span></label>
+      <label class="app" data-app="purchase" data-sectors="trade,retail,manufacturing,realestate"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M3 5h2l2.4 10h10L20 8H6"/></svg></span><span class="app-txt"><b>المشتريات</b><span>طلبات وأوامر شراء ومطابقة الفواتير</span></span></label>
+      <label class="app" data-app="manufacturing" data-sectors="manufacturing"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><span class="app-txt"><b>التصنيع</b><span>قوائم مواد ومسارات وتكلفة الإنتاج</span></span></label>
+      <label class="app" data-app="plm" data-sectors="manufacturing"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V7l5 3v10z"/><path d="M7 20v-3M12 20v-3M17 20v-3"/></svg></span><span class="app-txt"><b>دورة حياة المنتج</b><span>إصدارات المنتج وتغييراته الهندسية</span></span></label>
+      <label class="app" data-app="quality" data-sectors="manufacturing"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15 20c0-2.4 1.3-4.4 3-5"/></svg></span><span class="app-txt"><b>الجودة</b><span>فحص عند الاستلام والإنتاج ورفض مسبب</span></span></label>
+      <label class="app" data-app="maintenance" data-sectors="manufacturing,realestate"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V6M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="9" width="3" height="8"/><rect x="17" y="5" width="3" height="12"/></svg></span><span class="app-txt"><b>الصيانة</b><span>جدول صيانة المعدات وتوقفها</span></span></label>
+    </div>
+  </div>
+  <div class="app-group" data-group="hr">
+    <h4 class="app-group-h">الموارد البشرية</h4>
+    <div class="app-grid">
+      <label class="app" data-app="hr" data-sectors="trade,retail,manufacturing,realestate,services"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><span class="app-txt"><b>الموظفون</b><span>ملفات الموظفين والعقود والمستندات</span></span></label>
+      <label class="app" data-app="payroll" data-sectors="trade,retail,manufacturing,realestate,services"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v8H3z"/><path d="M13 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><span class="app-txt"><b>الرواتب</b><span>رواتب وضريبة كسب عمل وتأمينات</span></span></label>
+      <label class="app" data-app="timeoff" data-sectors="trade,retail,manufacturing,realestate,services"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><span class="app-txt"><b>الإجازات</b><span>أرصدة إجازات وطلبات وموافقات</span></span></label>
+      <label class="app" data-app="timesheets" data-sectors="services"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="app-txt"><b>سجل الوقت</b><span>ساعات العمل على المشاريع والمهام</span></span></label>
+      <label class="app" data-app="recruitment" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="app-txt"><b>التوظيف</b><span>وظائف ومرشحون ومقابلات</span></span></label>
+      <label class="app" data-app="appraisals" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M3 5h2l2.4 10h10L20 8H6"/></svg></span><span class="app-txt"><b>تقييم الأداء</b><span>تقييم دوري وأهداف</span></span></label>
+    </div>
+  </div>
+  <div class="app-group" data-group="svc">
+    <h4 class="app-group-h">الخدمات</h4>
+    <div class="app-grid">
+      <label class="app" data-app="project" data-sectors="services,realestate"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><span class="app-txt"><b>المشاريع</b><span>مهام ومواعيد ونسبة إنجاز</span></span></label>
+      <label class="app" data-app="helpdesk" data-sectors="services,realestate"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V7l5 3v10z"/><path d="M7 20v-3M12 20v-3M17 20v-3"/></svg></span><span class="app-txt"><b>خدمة العملاء</b><span>تذاكر دعم واتفاقيات مستوى خدمة</span></span></label>
+      <label class="app" data-app="field_service" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15 20c0-2.4 1.3-4.4 3-5"/></svg></span><span class="app-txt"><b>الخدمة الميدانية</b><span>زيارات فنية وجدولتها</span></span></label>
+      <label class="app" data-app="planning" data-sectors="services"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V6M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="9" width="3" height="8"/><rect x="17" y="5" width="3" height="12"/></svg></span><span class="app-txt"><b>التخطيط</b><span>جدولة الورديات والموارد</span></span></label>
+    </div>
+  </div>
+  <div class="app-group" data-group="mkt">
+    <h4 class="app-group-h">التسويق</h4>
+    <div class="app-grid">
+      <label class="app" data-app="email_marketing" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><span class="app-txt"><b>البريد التسويقي</b><span>حملات بريد بمتابعة الفتح والنقر</span></span></label>
+      <label class="app" data-app="sms_marketing" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v8H3z"/><path d="M13 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><span class="app-txt"><b>رسائل SMS</b><span>حملات رسائل قصيرة</span></span></label>
+      <label class="app" data-app="events" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span><span class="app-txt"><b>الفعاليات</b><span>تسجيل حضور وتذاكر</span></span></label>
+      <label class="app" data-app="surveys" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="app-txt"><b>الاستبيانات</b><span>استبيانات رضا العملاء</span></span></label>
+    </div>
+  </div>
+  <div class="app-group" data-group="web">
+    <h4 class="app-group-h">المواقع</h4>
+    <div class="app-grid">
+      <label class="app" data-app="website" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="app-txt"><b>الموقع</b><span>موقع تعريفي بلا كود</span></span></label>
+      <label class="app" data-app="ecommerce" data-sectors="retail"><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M3 5h2l2.4 10h10L20 8H6"/></svg></span><span class="app-txt"><b>المتجر الإلكتروني</b><span>بيع أونلاين من نفس المخزون</span></span></label>
+    </div>
+  </div>
+  <div class="app-group" data-group="prod">
+    <h4 class="app-group-h">الإنتاجية</h4>
+    <div class="app-grid">
+      <label class="app" data-app="discuss" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><span class="app-txt"><b>الدردشة الداخلية</b><span>محادثات وقنوات داخلية</span></span></label>
+      <label class="app" data-app="knowledge" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V7l5 3v10z"/><path d="M7 20v-3M12 20v-3M17 20v-3"/></svg></span><span class="app-txt"><b>قاعدة المعرفة</b><span>مقالات وإجراءات داخلية</span></span></label>
+      <label class="app" data-app="whatsapp" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15 20c0-2.4 1.3-4.4 3-5"/></svg></span><span class="app-txt"><b>واتساب</b><span>محادثات العملاء على واتساب</span></span></label>
+    </div>
+  </div>
+  <div class="app-group" data-group="custom">
+    <h4 class="app-group-h">في Custom فقط</h4>
+    <div class="app-grid">
+      <label class="app" data-app="studio" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V6M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="9" width="3" height="8"/><rect x="17" y="5" width="3" height="12"/></svg></span><span class="app-txt"><b>Odoo Studio</b><em class="tag-custom">Custom</em><span>تخصيص الشاشات والحقول بلا كود</span></span></label>
+      <label class="app" data-app="api" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span><span class="app-txt"><b>واجهة API</b><em class="tag-custom">Custom</em><span>ربط أنظمة خارجية بالنظام</span></span></label>
+      <label class="app" data-app="multicompany" data-sectors=""><input type="checkbox"><span class="app-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v8H3z"/><path d="M13 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><span class="app-txt"><b>تعدد الشركات</b><em class="tag-custom">Custom</em><span>أكثر من شركة في قاعدة واحدة</span></span></label>
+    </div>
+  </div>
+</div>
 
           <div class="users">
             <div class="users-head">
@@ -291,6 +400,6 @@
   document.getElementById('fx').textContent = window.PRICING.meta.fx;
   document.getElementById('ver').textContent = window.PRICING.meta.version;
 </script>
+<script src="catalog.js?v=1"></script>
 </body>
 </html>
-
